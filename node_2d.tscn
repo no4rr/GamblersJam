@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://c20aaf06p0be6"]
+
+[ext_resource type="Texture2D" uid="uid://w7j2gvp7ruf8" path="res://icon.svg" id="1_wtcfe"]
+
+[sub_resource type="GDScript" id="GDScript_0e48y"]
+resource_name = "ShokiMovement"
+script/source = "extends CharacterBody2D
+
+
+var SPEED = 150.0
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_up\", \"ui_down\")
+	if direction:
+		velocity.y = direction * SPEED
+	else:
+		velocity.y = move_toward(velocity.y, 0, SPEED)
+
+	move_and_slide()
+
+
+func _on_pong_1_body_entered(body: Node) -> void:
+	pass # Replace with function body.
+	velocity.x = move_toward(velocity.x,0,SPEED)
+
+
+func _on_pong_2_body_entered(body: Node) -> void:
+	velocity.x = move_toward(-velocity.x,0,SPEED)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
+radius = 15.033297
+
+[sub_resource type="GDScript" id="GDScript_3jmvb"]
+resource_name = "Rrokja"
+script/source = "extends RigidBody2D
+@onready var shoki: CharacterBody2D = $\"../Shoki\"
+
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+	
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
+size = Vector2(20, 130.5)
+
+[node name="Node2D" type="Node2D" unique_id=977857486]
+position = Vector2(-105, -11)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
+modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
+
+[node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
+position = Vector2(-528, 5)
+script = SubResource("GDScript_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shoki" unique_id=995685196]
+shape = SubResource("CircleShape2D_3jmvb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shoki/CollisionShape2D" unique_id=272038553]
+scale = Vector2(0.23828126, 0.21484374)
+texture = ExtResource("1_wtcfe")
+
+[node name="PONG1" type="RigidBody2D" parent="." unique_id=1172618620]
+position = Vector2(-555, -6)
+script = SubResource("GDScript_3jmvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
+shape = SubResource("RectangleShape2D_3jmvb")
+
+[node name="Sprite2D" type="Sprite2D" parent="PONG1/CollisionShape2D" unique_id=1974825631]
+position = Vector2(-1.1444092e-05, 3.9339066e-06)
+scale = Vector2(0.17187484, 1.03125)
+texture = ExtResource("1_wtcfe")
+
+[node name="PONG2" type="RigidBody2D" parent="." unique_id=1468107503]
+position = Vector2(560, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
+shape = SubResource("RectangleShape2D_3jmvb")
+
+[node name="Sprite2D" type="Sprite2D" parent="PONG2/CollisionShape2D" unique_id=2106823025]
+position = Vector2(-1.1444092e-05, 3.9339066e-06)
+scale = Vector2(0.17187484, 1.03125)
+texture = ExtResource("1_wtcfe")
+
+[connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
+[connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
