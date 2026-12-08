@@ -6,36 +6,59 @@
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
 
-
-
 var SPEED = 150.0
-var bounce = 300
+var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
+var last_direction:float
 	
 
 func _physics_process(delta: float) -> void:
+	if GlobalScript.playerCanMove == true:
+		velocity.x = direction.x * SPEED
+		
 
-	velocity.x = direction.x * SPEED
-	
-
-	var direction_y := Input.get_axis(\"ui_up\", \"ui_down\")
-	if direction_y:
-		velocity.y = direction_y * SPEED
-	else:
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		var direction_y := Input.get_axis(\"ui_up\", \"ui_down\")
+		if direction_y:
+			velocity.y = direction_y * SPEED
+		else:
+			velocity.y = move_toward(velocity.y, 0, SPEED)
 
 	move_and_slide() #idk what this does
-	
+	SPEED += (delta * delta * delta) * (10000/2)
+	print(SPEED)
+
+
 func _ready():
 	direction = Vector2.LEFT
 
 func _on_pong_1_body_entered(body: Node2D) -> void:
-		direction.x = 1
-
+	direction.x = 1
 
 func _on_pong_2_body_entered(body: Node2D) -> void:
 	direction.x = -1
+
+func _on_tavani_body_entered(body: Node2D) -> void: 
+	GlobalScript.playerCanMove = false
+	direction.y = -1
+	velocity.y = bounce
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, \"velocity:y\", 0, .5)
+	await get_tree().create_timer(.5).timeout #timer code
+	GlobalScript.playerCanMove = true
+
+func _on_toka_body_entered(body: Node2D) -> void:
+	GlobalScript.playerCanMove = false
+	direction.y = 1
+	velocity.y = -(bounce) #dont change value pls it breaks floor bounce nuk e di pse punon qashtu
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_QUAD)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, \"velocity:y\", 0, .5)
+	await get_tree().create_timer(.5).timeout
+	GlobalScript.playerCanMove = true
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
@@ -62,6 +85,9 @@ func _process(delta: float) -> void:
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(20, 130.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8h00p"]
+size = Vector2(143.40796, 12)
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
 position = Vector2(-105, -11)
@@ -93,5 +119,23 @@ position = Vector2(560, -10)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
 shape = SubResource("RectangleShape2D_3jmvb")
 
+[node name="Tavani" type="Area2D" parent="." unique_id=452504298]
+position = Vector2(41, -321)
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tavani" unique_id=1372966961]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_8h00p")
+
+[node name="Toka" type="Area2D" parent="." unique_id=1895391090]
+position = Vector2(39, 327)
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toka" unique_id=579643649]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_8h00p")
+
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
+[connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
+[connection signal="body_entered" from="Toka" to="Shoki" method="_on_toka_body_entered"]
