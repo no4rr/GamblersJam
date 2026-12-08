@@ -12,9 +12,10 @@ var SPEED = 300.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
+# bro esht veq ni array me dy vlera its not that deep 
 var last_direction:float
 	
-
+# a perdorim typing quirks me dit kush po fol xD 
 func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * SPEED
 	if GlobalScript.playerCanMove == true:
@@ -24,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.y = move_toward(velocity.y, 0, SPEED)
 
-	move_and_slide() #idk what this does
+	move_and_slide() #idk what this does 
 	SPEED += (delta * delta * delta) * (10000/2)
 	print(SPEED)
 
@@ -38,6 +39,8 @@ func _on_pong_1_body_entered(body: Node2D) -> void:
 func _on_pong_2_body_entered(body: Node2D) -> void:
 	direction.x = -1
 
+
+#pom pelqen qe 2 funksjone per tnjejtin sen ama me minus 
 func _on_tavani_body_entered(body: Node2D) -> void: 
 	GlobalScript.playerCanMove = false
 	direction.y = -1
