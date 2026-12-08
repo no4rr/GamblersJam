@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c20aaf06p0be6"]
 
 [ext_resource type="Texture2D" uid="uid://w7j2gvp7ruf8" path="res://icon.svg" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -113,6 +114,18 @@ script = SubResource("GDScript_3jmvb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
 shape = SubResource("RectangleShape2D_3jmvb")
 
+[node name="NinePatchRect" type="NinePatchRect" parent="PONG1/CollisionShape2D" unique_id=1810262977]
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 11.0
+offset_bottom = 67.0
+texture = ExtResource("2_0e48y")
+region_rect = Rect2(0, 0, 48, 192)
+patch_margin_left = 14
+patch_margin_top = 29
+patch_margin_right = 15
+patch_margin_bottom = 25
+
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079]
 position = Vector2(560, -10)
 
@@ -134,6 +147,18 @@ scale = Vector2(8.04, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Toka" unique_id=579643649]
 position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PONG2/CollisionShape2D" unique_id=2057530672]
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 11.0
+offset_bottom = 67.0
+texture = ExtResource("2_0e48y")
+region_rect = Rect2(0, 0, 48, 192)
+patch_margin_left = 14
+patch_margin_top = 29
+patch_margin_right = 15
+patch_margin_bottom = 25
 
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
