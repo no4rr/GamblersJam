@@ -2,12 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://w7j2gvp7ruf8" path="res://icon.svg" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
 
-var SPEED = 150.0
+var SPEED = 300.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
@@ -15,10 +16,8 @@ var last_direction:float
 	
 
 func _physics_process(delta: float) -> void:
+	velocity.x = direction.x * SPEED
 	if GlobalScript.playerCanMove == true:
-		velocity.x = direction.x * SPEED
-		
-
 		var direction_y := Input.get_axis(\"ui_up\", \"ui_down\")
 		if direction_y:
 			velocity.y = direction_y * SPEED
@@ -65,27 +64,8 @@ func _on_toka_body_entered(body: Node2D) -> void:
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
 radius = 15.033297
 
-[sub_resource type="GDScript" id="GDScript_3jmvb"]
-resource_name = "Rrokja"
-script/source = "extends Area2D
-@onready var shoki: CharacterBody2D = $\"../Shoki\"
-
-
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-	
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
-size = Vector2(20, 130.5)
+size = Vector2(27, 129.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h00p"]
 size = Vector2(143.40796, 12)
@@ -109,12 +89,13 @@ texture = ExtResource("1_wtcfe")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
 position = Vector2(-555, -6)
-script = SubResource("GDScript_3jmvb")
+script = ExtResource("3_epypp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
+position = Vector2(-3.5, 0.625)
 shape = SubResource("RectangleShape2D_3jmvb")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="PONG1/CollisionShape2D" unique_id=1810262977]
+[node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=1810262977]
 offset_left = -18.0
 offset_top = -65.0
 offset_right = 11.0
@@ -128,9 +109,23 @@ patch_margin_bottom = 25
 
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079]
 position = Vector2(560, -10)
+script = ExtResource("3_epypp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
+position = Vector2(-3.5, 0)
 shape = SubResource("RectangleShape2D_3jmvb")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PONG2" unique_id=2057530672]
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 11.0
+offset_bottom = 67.0
+texture = ExtResource("2_0e48y")
+region_rect = Rect2(0, 0, 48, 192)
+patch_margin_left = 14
+patch_margin_top = 29
+patch_margin_right = 15
+patch_margin_bottom = 25
 
 [node name="Tavani" type="Area2D" parent="." unique_id=452504298]
 position = Vector2(41, -321)
@@ -147,18 +142,6 @@ scale = Vector2(8.04, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Toka" unique_id=579643649]
 position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
-
-[node name="NinePatchRect" type="NinePatchRect" parent="PONG2/CollisionShape2D" unique_id=2057530672]
-offset_left = -18.0
-offset_top = -65.0
-offset_right = 11.0
-offset_bottom = 67.0
-texture = ExtResource("2_0e48y")
-region_rect = Rect2(0, 0, 48, 192)
-patch_margin_left = 14
-patch_margin_top = 29
-patch_margin_right = 15
-patch_margin_bottom = 25
 
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
