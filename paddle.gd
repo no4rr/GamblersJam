@@ -3,6 +3,8 @@ extends Area2D
 @onready var tavani: Area2D = $"../Tavani"
 @onready var toka: Area2D = $"../Toka"
 @onready var home_y: float = global_position.y
+@onready var main = get_tree().get_root().get_node("main")
+const PROJECTILES = preload("uid://dm8qyq7v5jxuo")
 
 var speed: float = 400.0
 var reach: float = 35.0
@@ -11,6 +13,23 @@ var arrival_budget: float = 0.2
 var lock_time: float = 0.3
 var responsiveness: float = 8.0
 var paddle_velocity: float = 0.0
+
+
+
+func _ready():
+	GlobalScript.paddle_hit_count_changed.connect(shootCounter)
+
+func shootCounter(count: int):
+	if count == 3:
+		shoot()
+
+
+func shoot():
+	var instance = PROJECTILES.instantiate()
+	instance.dir = rotation
+	instance .spawnPos = global_position
+	instance.spawnRot = rotation
+	main.add_child.call_deferred(instance)
 
 
 func _physics_process(delta: float) -> void:
@@ -27,6 +46,7 @@ func _physics_process(delta: float) -> void:
 		tavani.global_position.y + half_height,
 		toka.global_position.y - half_height
 	)
+
 
 
 func arrival_time() -> float:

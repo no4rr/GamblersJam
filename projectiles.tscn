@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dm8qyq7v5jxuo"]
+
+[ext_resource type="Texture2D" uid="uid://w7j2gvp7ruf8" path="res://icon.svg" id="1_bbdvs"]
+
+[sub_resource type="GDScript" id="GDScript_3jmvb"]
+script/source = "extends CharacterBody2D
+
+@export var speed = 100
+
+var dir : float
+var spawnPos : Vector2
+var spawnRot: float
+
+
+func _ready():
+	global_position = spawnPos
+	global_rotation = spawnRot
+	
+
+func _physics_process(delta):
+	velocity = Vector2(speed, 0).rotated(dir)
+	move_and_slide()
+	
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8h00p"]
+radius = 4.1231055
+
+[node name="Projectiles" type="CharacterBody2D" unique_id=917720286]
+script = SubResource("GDScript_3jmvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726568212]
+shape = SubResource("CircleShape2D_8h00p")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1646743827]
+position = Vector2(0, -1.0430813e-06)
+scale = Vector2(0.05468779, 0.062500015)
+texture = ExtResource("1_bbdvs")
