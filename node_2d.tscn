@@ -1,14 +1,38 @@
 [gd_scene format=3 uid="uid://c20aaf06p0be6"]
 
+[ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://w7j2gvp7ruf8" path="res://icon.svg" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
+
+[sub_resource type="GDScript" id="GDScript_3jmvb"]
+script/source = "extends CharacterBody2D
+
+@export var speed = 100
+
+var dir : float
+var spawnPos : Vector2
+var spawnRot: float
+
+
+func _ready():
+	global_position = spawnPos
+	global_rotation = spawnRot
+	
+
+func _physics_process(delta):
+	velocity = Vector2(0,-speed).rotated(dir)
+	move_and_slide()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8h00p"]
+radius = 4.1231055
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
 
-var SPEED = 300.0
+var SPEED = 150.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
@@ -65,7 +89,7 @@ func _on_toka_body_entered(body: Node2D) -> void:
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
-radius = 15.033297
+radius = 10.049875
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
@@ -75,6 +99,18 @@ size = Vector2(143.40796, 12)
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
 position = Vector2(-105, -11)
+
+[node name="Projectiles" type="CharacterBody2D" parent="." unique_id=1640143452]
+position = Vector2(-406, -38)
+script = SubResource("GDScript_3jmvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Projectiles" unique_id=1745984574]
+shape = SubResource("CircleShape2D_8h00p")
+
+[node name="Sprite2D" type="Sprite2D" parent="Projectiles/CollisionShape2D" unique_id=296402729]
+position = Vector2(0, -1.0430813e-06)
+scale = Vector2(0.05468779, 0.062500015)
+texture = ExtResource("1_wtcfe")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
@@ -87,8 +123,8 @@ script = SubResource("GDScript_0e48y")
 shape = SubResource("CircleShape2D_3jmvb")
 
 [node name="Sprite2D" type="Sprite2D" parent="Shoki/CollisionShape2D" unique_id=272038553]
-scale = Vector2(0.23828126, 0.21484374)
-texture = ExtResource("1_wtcfe")
+scale = Vector2(0.22135413, 0.21874999)
+texture = ExtResource("1_epypp")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
 position = Vector2(-555, -6)
@@ -109,6 +145,9 @@ patch_margin_left = 14
 patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
+
+[node name="Gjujtesi" type="Node2D" parent="PONG1" unique_id=1713691972]
+position = Vector2(555, 6)
 
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079]
 position = Vector2(560, -10)
