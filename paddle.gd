@@ -3,7 +3,7 @@ extends Area2D
 @onready var tavani: Area2D = $"../Tavani"
 @onready var toka: Area2D = $"../Toka"
 @onready var home_y: float = global_position.y
-@onready var main = get_tree().get_root().get_node("main")   
+@onready var main = get_tree().current_scene
 const PROJECTILES = preload("uid://dm8qyq7v5jxuo")
 @onready var shoot_time: Timer = $shootTime 
 @export var shoot_dir: float = 0.0   #per me shoot left and right :3
