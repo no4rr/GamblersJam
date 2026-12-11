@@ -6,6 +6,7 @@ extends Area2D
 @onready var main = get_tree().get_root().get_node("main")
 const PROJECTILES = preload("uid://dm8qyq7v5jxuo")
 
+
 var speed: float = 400.0
 var reach: float = 35.0
 var half_height: float = 65.0
@@ -13,15 +14,17 @@ var arrival_budget: float = 0.2
 var lock_time: float = 0.3
 var responsiveness: float = 8.0
 var paddle_velocity: float = 0.0
-
-
+signal facing
+signal shot
 
 func _ready():
-	GlobalScript.paddle_hit_count_changed.connect(shootCounter)
+	GlobalScript.paddleHit.connect(shootCounter)
 
 func shootCounter(count: int):
-	if count == 3:
-		shoot()
+	var approaching: bool = signf(shoki.direction.x) == signf(global_position.x - shoki.global_position.x)
+	if GlobalScript.canShoot == true:
+		if count >= 3 and approaching:
+			shoot()
 
 
 func shoot():
@@ -30,6 +33,7 @@ func shoot():
 	instance .spawnPos = global_position
 	instance.spawnRot = rotation
 	main.add_child.call_deferred(instance)
+	shot.emit()
 
 
 func _physics_process(delta: float) -> void:
@@ -38,6 +42,8 @@ func _physics_process(delta: float) -> void:
 	paddle_velocity = lerpf(paddle_velocity, target_velocity, 1.0 - exp(-responsiveness * delta))
 	var next_y: float = global_position.y + paddle_velocity * delta
 
+	if approaching:
+		facing.emit()
 	if approaching and arrival_time() < lock_time:
 		next_y = clampf(next_y, shoki.global_position.y - reach, shoki.global_position.y + reach)
 
@@ -65,3 +71,7 @@ func chase_velocity() -> float:
 		return 0.0
 	var required_speed: float = shortfall / maxf(arrival_time() * arrival_budget, 0.1)
 	return signf(offset) * maxf(minf(shortfall * 6.0, speed), required_speed) + shoki.velocity.y
+
+
+func _on_shoot_time_timeout():
+	GlobalScript.canShoot = true

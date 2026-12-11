@@ -36,6 +36,8 @@ func _ready():
 func _on_pong_1_body_entered(body: Node2D) -> void:
 	if body.name == \"Shoki\":
 		direction.x = 1
+		GlobalScript.timesPaddleHit +=1
+	print(GlobalScript.timesPaddleHit)
 
 func _on_pong_2_body_entered(body: Node2D) -> void:
 	if body.name == \"Shoki\":
@@ -73,6 +75,38 @@ func _on_toka_body_entered(body: Node2D) -> void:
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
 radius = 10.049875
 
+[sub_resource type="GDScript" id="GDScript_3jmvb"]
+script/source = "extends Timer
+
+#
+#
+#func _on_timeout() -> void:
+	#start(randi_range(3,12))
+
+@onready var shootTime: Timer = $\".\"
+
+func _ready():
+	shootTime.one_shot = true
+	shootTime.timeout.connect(_on_timer_timeout)
+	start_random_timer()
+
+func start_random_timer():
+	shootTime.start(randf_range(2.0, 5.0))  # waits between 2 and 5 seconds
+
+func _on_timer_timeout():
+	GlobalScript.canShoot = true          # whatever you want to happen
+	start_random_timer()   # pick a new random time and go again
+
+
+func _on_pong_1_shot() -> void:
+	start_random_timer()
+	GlobalScript.canShoot = false
+
+func _on_pong_2_shot() -> void:
+	start_random_timer()
+	GlobalScript.canShoot = false
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
 
@@ -99,6 +133,9 @@ texture = ExtResource("1_epypp")
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
+
+[node name="shootTime" type="Timer" parent="PONG1" unique_id=1570268790]
+script = SubResource("GDScript_3jmvb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
 position = Vector2(-3.5, 0.625)
@@ -153,6 +190,11 @@ position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
 
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
+[connection signal="facing" from="PONG1" to="Shoki" method="_on_pong_1_facing"]
+[connection signal="shot" from="PONG1" to="PONG1/shootTime" method="_on_pong_1_shot"]
+[connection signal="timeout" from="PONG1/shootTime" to="PONG1" method="_on_shoot_time_timeout"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
+[connection signal="facing" from="PONG2" to="Shoki" method="_on_pong_2_facing"]
+[connection signal="shot" from="PONG2" to="PONG1/shootTime" method="_on_pong_2_shot"]
 [connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
 [connection signal="body_entered" from="Toka" to="Shoki" method="_on_toka_body_entered"]

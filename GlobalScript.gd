@@ -1,5 +1,6 @@
 extends Node
 
+var canShoot = false
 var playerCanMove = true
 
 signal paddleHit(count)
