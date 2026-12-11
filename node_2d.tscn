@@ -2,9 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_q6r6c"]
+[ext_resource type="Script" uid="uid://cij4edp4ljgpq" path="res://powers_timer.gd" id="4_rj586"]
+[ext_resource type="Script" uid="uid://eqljctug15lw" path="res://dash_cooldown.gd" id="5_4d7sh"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://cudf6aeykecsc" path="res://slowmo_cooldown.gd" id="6_ir8iy"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
@@ -30,6 +34,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide() #idk what this does 
 	SPEED += (delta * delta * delta) * (10000/2)
+	print(velocity)
 
 
 func _ready():
@@ -134,6 +139,21 @@ scale_amount_curve = SubResource("Curve_q6r6c")
 color = Color(1, 1, 1, 0.49411765)
 script = ExtResource("3_q6r6c")
 
+[node name="powers" type="Node2D" parent="Shoki" unique_id=1386114528]
+script = ExtResource("3_d21ai")
+
+[node name="Powers_on" type="Timer" parent="Shoki/powers" unique_id=601098920]
+wait_time = 0.4
+script = ExtResource("4_rj586")
+
+[node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=1713366544]
+wait_time = 3.0
+script = ExtResource("5_4d7sh")
+
+[node name="slowmo_cooldown" type="Timer" parent="Shoki/powers" unique_id=1912495835]
+wait_time = 3.0
+script = ExtResource("6_ir8iy")
+
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
@@ -222,12 +242,19 @@ text = "pause
 "
 
 [node name="Options" parent="." unique_id=1415891382 instance=ExtResource("6_kdubu")]
+process_mode = 2
 visible = false
 offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
 
+[connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
+[connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]
+[connection signal="slowmo_cooldown_start" from="Shoki/powers" to="Shoki/powers/slowmo_cooldown" method="_on_powers_slowmo_cooldown_start"]
+[connection signal="timeout" from="Shoki/powers/Powers_on" to="Shoki/powers" method="_on_timer_timeout"]
+[connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
+[connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
 [connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
