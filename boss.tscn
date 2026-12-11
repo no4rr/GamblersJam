@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://c68tq5llqh54e"]
+
+[ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="2_kvofc"]
+[ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_lnbgr"]
+[ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_ef0k6"]
+[ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="4_ry61v"]
+[ext_resource type="Script" uid="uid://cij4edp4ljgpq" path="res://powers_timer.gd" id="5_kles1"]
+[ext_resource type="Script" uid="uid://eqljctug15lw" path="res://dash_cooldown.gd" id="6_etj48"]
+[ext_resource type="Script" uid="uid://cudf6aeykecsc" path="res://slowmo_cooldown.gd" id="7_h3lj5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
+size = Vector2(27, 129.25)
+
+[sub_resource type="Gradient" id="Gradient_kdubu"]
+offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
+colors = PackedColorArray(1, 1, 1, 0.19607843, 1, 1, 1, 0.36862746, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kvofc"]
+gradient = SubResource("Gradient_kdubu")
+height = 6
+fill = 1
+fill_from = Vector2(0.47863248, 0.6196581)
+
+[sub_resource type="GDScript" id="GDScript_1s1j2"]
+resource_name = "ShokiMovement"
+script/source = "extends CharacterBody2D
+
+@export var speed := 1000.0
+@export var accel := 6000.0 
+@export var speed_gain := 0.0  
+
+func _physics_process(delta: float) -> void:
+
+	if GlobalScript.playerCanMove:
+		var input := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
+		velocity = velocity.move_toward(input * speed, accel * delta)
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, accel * delta)
+
+	move_and_slide()
+	speed += speed_gain * delta
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_km2bi"]
+radius = 10.049875
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_u0duv"]
+
+[sub_resource type="Gradient" id="Gradient_0hol4"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(1, 1, 1, 0.23529412, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lc4na"]
+gradient = SubResource("Gradient_0hol4")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_8arul"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kvofc"]
+size = Vector2(143.40796, 12)
+
+[node name="boss" type="Node2D" unique_id=1745682574]
+
+[node name="PONG1" type="Area2D" parent="." unique_id=787901831 groups=["paddles"]]
+position = Vector2(576, 49)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1224748378]
+position = Vector2(-3.5, 0.625)
+shape = SubResource("RectangleShape2D_we8h1")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=515864689]
+offset_left = -18.0
+offset_top = -65.0
+offset_right = 11.0
+offset_bottom = 67.0
+texture = ExtResource("2_lnbgr")
+region_rect = Rect2(0, 0, 48, 192)
+patch_margin_left = 14
+patch_margin_top = 29
+patch_margin_right = 15
+patch_margin_bottom = 25
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="PONG1/NinePatchRect" unique_id=1181540490]
+z_index = -1
+position = Vector2(15, 66)
+emitting = false
+amount = 50
+texture = SubResource("GradientTexture2D_kvofc")
+lifetime = 0.1
+gravity = Vector2(0, 0)
+color = Color(1, 1, 1, 0.21568628)
+
+[node name="Gjujtesi" type="Node2D" parent="PONG1" unique_id=371075015]
+position = Vector2(555, 6)
+
+[node name="Shoki" type="CharacterBody2D" parent="." unique_id=1065925956]
+position = Vector2(603, 517)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+script = SubResource("GDScript_1s1j2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shoki" unique_id=593333202]
+shape = SubResource("CircleShape2D_km2bi")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shoki/CollisionShape2D" unique_id=1226671879]
+scale = Vector2(0.22135413, 0.21874999)
+texture = ExtResource("2_kvofc")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Shoki" unique_id=519627289]
+z_index = -4
+material = SubResource("CanvasItemMaterial_u0duv")
+amount = 100
+texture = SubResource("GradientTexture2D_lc4na")
+lifetime = 0.12
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+scale_amount_curve = SubResource("Curve_8arul")
+color = Color(1, 1, 1, 0.49411765)
+script = ExtResource("3_ef0k6")
+
+[node name="powers" type="Node2D" parent="Shoki" unique_id=1310838529]
+script = ExtResource("4_ry61v")
+
+[node name="Powers_on" type="Timer" parent="Shoki/powers" unique_id=1288167989]
+wait_time = 0.4
+script = ExtResource("5_kles1")
+
+[node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=805192373]
+wait_time = 3.0
+one_shot = true
+script = ExtResource("6_etj48")
+
+[node name="slowmo_cooldown" type="Timer" parent="Shoki/powers" unique_id=1468999358]
+wait_time = 3.0
+one_shot = true
+script = ExtResource("7_h3lj5")
+
+[node name="Tavani" type="Area2D" parent="." unique_id=388694697]
+position = Vector2(623, 10)
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tavani" unique_id=1490791418]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_kvofc")
+
+[node name="Toka" type="Area2D" parent="." unique_id=1309682897]
+position = Vector2(621, 658)
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toka" unique_id=1047812605]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_kvofc")
+
+[node name="Tavani2" type="Area2D" parent="." unique_id=1188337465]
+position = Vector2(-7, 397)
+rotation = 1.5707964
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tavani2" unique_id=2338987]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_kvofc")
+
+[node name="Toka2" type="Area2D" parent="." unique_id=948409847]
+position = Vector2(1158, 411)
+rotation = 1.5707964
+scale = Vector2(8.04, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toka2" unique_id=1312110960]
+position = Vector2(-5.037317, -4)
+shape = SubResource("RectangleShape2D_kvofc")
+
+[connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
+[connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]
+[connection signal="slowmo_cooldown_start" from="Shoki/powers" to="Shoki/powers/slowmo_cooldown" method="_on_powers_slowmo_cooldown_start"]
+[connection signal="timeout" from="Shoki/powers/Powers_on" to="Shoki/powers" method="_on_timer_timeout"]
+[connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
+[connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]

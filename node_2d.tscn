@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://c20aaf06p0be6"]
 
+[ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
 [ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
-
-var SPEED = 500.0
+var SPEED = 400.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
@@ -107,18 +108,45 @@ func _on_pong_2_shot() -> void:
 	start_random_timer()
 	GlobalScript.canShoot = false
 "
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0hol4"]
+
+[sub_resource type="Gradient" id="Gradient_0hol4"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(1, 1, 1, 0.23529412, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q6r6c"]
+gradient = SubResource("Gradient_0hol4")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_q6r6c"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
 
+[sub_resource type="Gradient" id="Gradient_nr8wp"]
+offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
+colors = PackedColorArray(1, 1, 1, 0.19607843, 1, 1, 1, 0.36862746, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d21ai"]
+gradient = SubResource("Gradient_nr8wp")
+width = 6
+fill = 1
+fill_from = Vector2(0.47863248, 0.6196581)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h00p"]
 size = Vector2(143.40796, 12)
 
-[node name="main" type="Node2D" unique_id=977857486]
-position = Vector2(-105, -11)
+[node name="Node2D" type="Node2D" unique_id=977857486]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
+script = ExtResource("1_0h7mo")
 
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
 position = Vector2(-528, 5)
@@ -131,7 +159,36 @@ shape = SubResource("CircleShape2D_3jmvb")
 scale = Vector2(0.22135413, 0.21874999)
 texture = ExtResource("1_epypp")
 
-[node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Shoki" unique_id=150620150]
+z_index = -4
+material = SubResource("CanvasItemMaterial_0hol4")
+amount = 100
+texture = SubResource("GradientTexture2D_q6r6c")
+lifetime = 0.12
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+scale_amount_curve = SubResource("Curve_q6r6c")
+color = Color(1, 1, 1, 0.49411765)
+script = ExtResource("3_q6r6c")
+
+[node name="powers" type="Node2D" parent="Shoki" unique_id=1386114528]
+script = ExtResource("3_d21ai")
+
+[node name="Powers_on" type="Timer" parent="Shoki/powers" unique_id=601098920]
+wait_time = 0.4
+script = ExtResource("4_rj586")
+
+[node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=1713366544]
+wait_time = 3.0
+one_shot = true
+script = ExtResource("5_4d7sh")
+
+[node name="slowmo_cooldown" type="Timer" parent="Shoki/powers" unique_id=1912495835]
+wait_time = 3.0
+one_shot = true
+script = ExtResource("6_ir8iy")
+
+[node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
 
@@ -154,7 +211,20 @@ patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
 
-[node name="PONG2" type="Area2D" parent="." unique_id=406531079]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="PONG1/NinePatchRect" unique_id=238683521]
+z_index = -1
+position = Vector2(15, 66)
+amount = 50
+texture = SubResource("GradientTexture2D_d21ai")
+lifetime = 0.1
+gravity = Vector2(0, 0)
+color = Color(1, 1, 1, 0.21568628)
+script = ExtResource("5_q6r6c")
+
+[node name="Gjujtesi" type="Node2D" parent="PONG1" unique_id=1713691972]
+position = Vector2(555, 6)
+
+[node name="PONG2" type="Area2D" parent="." unique_id=406531079 groups=["paddles"]]
 position = Vector2(560, -10)
 script = ExtResource("3_epypp")
 shoot_dir = 3.142
@@ -177,6 +247,15 @@ patch_margin_bottom = 25
 
 [node name="shootTime" type="Timer" parent="PONG2" unique_id=1242738930]
 script = SubResource("GDScript_3jmvb")
+[node name="CPUParticles2D" type="CPUParticles2D" parent="PONG2/NinePatchRect" unique_id=406971618]
+z_index = -1
+position = Vector2(15, 66)
+amount = 50
+texture = SubResource("GradientTexture2D_d21ai")
+lifetime = 0.1
+gravity = Vector2(0, 0)
+color = Color(1, 1, 1, 0.21568628)
+script = ExtResource("5_q6r6c")
 
 [node name="Tavani" type="Area2D" parent="." unique_id=452504298]
 position = Vector2(41, -321)
@@ -194,6 +273,87 @@ scale = Vector2(8.04, 1)
 position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
 
+[node name="pause" type="Button" parent="." unique_id=878621239]
+offset_left = -571.0
+offset_top = -312.0
+offset_right = -516.0
+offset_bottom = -281.0
+text = "pause
+"
+
+[node name="Options" parent="." unique_id=1415891382 instance=ExtResource("6_kdubu")]
+process_mode = 2
+visible = false
+offset_left = -294.0
+offset_top = -210.0
+offset_right = -294.0
+offset_bottom = -210.0
+
+[node name="Control" type="Control" parent="." unique_id=854534589]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_hqns4")
+
+[node name="Label" type="Label" parent="Control" unique_id=1068497990]
+layout_mode = 0
+offset_left = -294.0
+offset_top = -306.0
+offset_right = -170.0
+offset_bottom = -283.0
+text = "Time till shpata:"
+
+[node name="shpata_timer" type="Label" parent="Control" unique_id=1400121655]
+layout_mode = 0
+offset_left = -148.0
+offset_top = -303.0
+offset_right = -108.0
+offset_bottom = -280.0
+
+[node name="Label2" type="Label" parent="Control" unique_id=1719067755]
+layout_mode = 0
+offset_left = -71.0
+offset_top = -302.0
+offset_right = 46.0
+offset_bottom = -279.0
+text = "dash cooldown"
+
+[node name="Label3" type="Label" parent="Control" unique_id=1289835531]
+layout_mode = 0
+offset_left = 157.0
+offset_top = -305.0
+offset_right = 297.0
+offset_bottom = -256.0
+text = "slowmo cooldown
+"
+
+[node name="dash_cooldown" type="Label" parent="Control" unique_id=599033889]
+layout_mode = 0
+offset_left = 68.0
+offset_top = -298.0
+offset_right = 108.0
+offset_bottom = -275.0
+
+[node name="slowmo_cooldown" type="Label" parent="Control" unique_id=1882472820]
+layout_mode = 0
+offset_left = 320.0
+offset_top = -304.0
+offset_right = 360.0
+offset_bottom = -281.0
+
+[node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
+wait_time = 600.0
+one_shot = true
+autostart = true
+script = ExtResource("12_nr8wp")
+
+[connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
+[connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]
+[connection signal="slowmo_cooldown_start" from="Shoki/powers" to="Shoki/powers/slowmo_cooldown" method="_on_powers_slowmo_cooldown_start"]
+[connection signal="timeout" from="Shoki/powers/Powers_on" to="Shoki/powers" method="_on_timer_timeout"]
+[connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
+[connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="facing" from="PONG1" to="Shoki" method="_on_pong_1_facing"]
 [connection signal="shot" from="PONG1" to="PONG1/shootTime" method="_on_pong_1_shot"]
@@ -204,3 +364,4 @@ shape = SubResource("RectangleShape2D_8h00p")
 [connection signal="timeout" from="PONG2/shootTime" to="PONG2" method="_on_shoot_time_timeout"]
 [connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
 [connection signal="body_entered" from="Toka" to="Shoki" method="_on_toka_body_entered"]
+[connection signal="pressed" from="pause" to="Options" method="_on_button_pressed"]

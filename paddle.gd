@@ -73,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		tavani.global_position.y + half_height,
 		toka.global_position.y - half_height
 	)
+	
 
 
 func arrival_time() -> float:
