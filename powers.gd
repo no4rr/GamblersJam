@@ -8,7 +8,7 @@ signal dash_cooldown_start
 var shoki_start_speed = 400
 
 var has_slowmo = false
-var has_dash = false
+var has_dash = true
 var has_shield = false
 var has_sword = false
 
@@ -16,8 +16,11 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("slowmo") and has_slowmo:
 		slowmo()
 	
-	if Input.is_action_just_pressed("ui_accept") and has_dash:
+	if Input.is_action_just_pressed("dash") and has_dash:
 		dash()
+		
+	if Input.is_action_just_pressed("ui_accept") and has_sword:
+		attack(delta)
 
 func slowmo() -> void:
 	has_slowmo = false
@@ -31,6 +34,13 @@ func dash() -> void:
 	shoki.SPEED = shoki.SPEED + 300 
 	power_timer_start.emit()
 	dash_cooldown_start.emit()
+	
+func attack(delta: float)-> void:
+	var shpata = get_parent().get_node_or_null("shpata")  
+	var tween = create_tween()
+	
+	tween.tween_property(shpata, "rotation", deg_to_rad(-180), 0.1).from(deg_to_rad(0))
+	tween.tween_property(shpata, "rotation", deg_to_rad(-90), 0.07)
 	
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1

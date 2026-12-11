@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://by1c3uomu4jwt"]
+
+[ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="1_j6tpp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nr8wp"]
+size = Vector2(4, 55)
+
+[node name="shpata" type="Area2D" unique_id=675845731]
+rotation = -1.5707964
+scale = Vector2(1, 0.7)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1339113061]
+position = Vector2(0, -37)
+scale = Vector2(0.1, 0.3)
+texture = ExtResource("1_j6tpp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1688607740]
+position = Vector2(0, -37.5)
+shape = SubResource("RectangleShape2D_nr8wp")
