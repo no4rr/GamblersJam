@@ -9,7 +9,8 @@
 [ext_resource type="Script" uid="uid://eqljctug15lw" path="res://dash_cooldown.gd" id="5_4d7sh"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="Script" uid="uid://cudf6aeykecsc" path="res://slowmo_cooldown.gd" id="6_ir8iy"]
-[ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://bt3mtludh1rod" path="res://options.tscn" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -148,10 +149,12 @@ script = ExtResource("4_rj586")
 
 [node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=1713366544]
 wait_time = 3.0
+one_shot = true
 script = ExtResource("5_4d7sh")
 
 [node name="slowmo_cooldown" type="Timer" parent="Shoki/powers" unique_id=1912495835]
 wait_time = 3.0
+one_shot = true
 script = ExtResource("6_ir8iy")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
@@ -248,6 +251,64 @@ offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
+
+[node name="Control" type="Control" parent="." unique_id=854534589]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_hqns4")
+
+[node name="Label" type="Label" parent="Control" unique_id=1068497990]
+layout_mode = 0
+offset_left = -294.0
+offset_top = -306.0
+offset_right = -170.0
+offset_bottom = -283.0
+text = "Time till shpata:"
+
+[node name="shpata_timer" type="Label" parent="Control" unique_id=1400121655]
+layout_mode = 0
+offset_left = -148.0
+offset_top = -303.0
+offset_right = -108.0
+offset_bottom = -280.0
+
+[node name="Label2" type="Label" parent="Control" unique_id=1719067755]
+layout_mode = 0
+offset_left = -71.0
+offset_top = -302.0
+offset_right = 46.0
+offset_bottom = -279.0
+text = "dash cooldown"
+
+[node name="Label3" type="Label" parent="Control" unique_id=1289835531]
+layout_mode = 0
+offset_left = 157.0
+offset_top = -305.0
+offset_right = 297.0
+offset_bottom = -256.0
+text = "slowmo cooldown
+"
+
+[node name="dash_cooldown" type="Label" parent="Control" unique_id=599033889]
+layout_mode = 0
+offset_left = 68.0
+offset_top = -298.0
+offset_right = 108.0
+offset_bottom = -275.0
+
+[node name="slowmo_cooldown" type="Label" parent="Control" unique_id=1882472820]
+layout_mode = 0
+offset_left = 320.0
+offset_top = -304.0
+offset_right = 360.0
+offset_bottom = -281.0
+
+[node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
+wait_time = 600.0
+one_shot = true
+autostart = true
 
 [connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
 [connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]
