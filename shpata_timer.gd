@@ -7,7 +7,7 @@ var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=450, SECOND=300, THIRD=150, LAST = 0}
+enum SpawnTimes {FIRST=450, SECOND=300, THIRD=150, LAST = 599}
 
 func _process(delta: float) -> void:
 	if not dash_emitted and time_left <= SpawnTimes.FIRST:

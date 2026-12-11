@@ -37,9 +37,13 @@ func dash() -> void:
 	
 func attack(delta: float)-> void:
 	var shpata = get_parent().get_node_or_null("shpata")  
+	var trail = shpata.get_node("sword_trail")
 	var tween = create_tween()
 	
+	shpata.rotation = 0
+	trail.start()
 	tween.tween_property(shpata, "rotation", deg_to_rad(-180), 0.1).from(deg_to_rad(0))
+	tween.tween_callback(trail.stop)
 	tween.tween_property(shpata, "rotation", deg_to_rad(-90), 0.07)
 	
 func _on_timer_timeout() -> void:
