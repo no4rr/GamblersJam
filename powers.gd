@@ -8,7 +8,7 @@ signal dash_cooldown_start
 var shoki_start_speed = 400
 
 var has_slowmo = false
-var has_dash = true
+var has_dash = false
 var has_shield = false
 var has_sword = false
 
