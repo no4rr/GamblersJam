@@ -78,10 +78,6 @@ radius = 10.049875
 [sub_resource type="GDScript" id="GDScript_3jmvb"]
 script/source = "extends Timer
 
-#
-#
-#func _on_timeout() -> void:
-	#start(randi_range(3,12))
 
 @onready var shootTime: Timer = $\".\"
 
@@ -91,11 +87,11 @@ func _ready():
 	start_random_timer()
 
 func start_random_timer():
-	shootTime.start(randf_range(2.0, 5.0))  # waits between 2 and 5 seconds
+	shootTime.start(randf_range(2.0, 5.0))  #mujna me ndrru qit time se jon kinda spread apart rn
 
 func _on_timer_timeout():
-	GlobalScript.canShoot = true          # whatever you want to happen
-	start_random_timer()   # pick a new random time and go again
+	GlobalScript.canShoot = true      
+	start_random_timer()  
 
 
 func _on_pong_1_shot() -> void:
@@ -118,6 +114,7 @@ position = Vector2(-105, -11)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
+zoom = Vector2(0.81, 0.81)
 
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
 position = Vector2(-528, 5)
@@ -156,6 +153,7 @@ patch_margin_bottom = 25
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079]
 position = Vector2(560, -10)
 script = ExtResource("3_epypp")
+shoot_dir = 3.142
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
 position = Vector2(-3.5, 0)
@@ -172,6 +170,9 @@ patch_margin_left = 14
 patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
+
+[node name="shootTime" type="Timer" parent="PONG2" unique_id=1242738930]
+script = SubResource("GDScript_3jmvb")
 
 [node name="Tavani" type="Area2D" parent="." unique_id=452504298]
 position = Vector2(41, -321)
@@ -196,5 +197,6 @@ shape = SubResource("RectangleShape2D_8h00p")
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
 [connection signal="facing" from="PONG2" to="Shoki" method="_on_pong_2_facing"]
 [connection signal="shot" from="PONG2" to="PONG1/shootTime" method="_on_pong_2_shot"]
+[connection signal="timeout" from="PONG2/shootTime" to="PONG2" method="_on_shoot_time_timeout"]
 [connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
 [connection signal="body_entered" from="Toka" to="Shoki" method="_on_toka_body_entered"]
