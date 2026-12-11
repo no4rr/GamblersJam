@@ -1,15 +1,15 @@
 extends Timer
 
-var item = load("uid://deovf77qd11gu")
+var item = load("res://item.tscn")
 
 var dash_emitted = false
 var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=450, SECOND=300, THIRD=150, LAST = 0}
+enum SpawnTimes {FIRST=450, SECOND=300, THIRD=150, LAST = 599}
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not dash_emitted and time_left <= SpawnTimes.FIRST:
 		spawn_item("dash")
 		dash_emitted = true
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 
 	if not shield_emitted and time_left <= SpawnTimes.THIRD:
 		spawn_item("shield")
-		shpata_emitted = true
+		shield_emitted = true
 	
 	if not shpata_emitted and time_left <= SpawnTimes.LAST:
 		spawn_item("sword")

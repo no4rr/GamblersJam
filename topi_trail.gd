@@ -8,7 +8,7 @@ enum Amount { LOW = 100, MEDIUM = 500, HIGH = 1000 }
 func _ready() -> void:
 	emitting = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var vx: float = abs(shoki.velocity.x)
 	var vy: float = abs(shoki.velocity.y)
 	var fast := vx >= Speed.LOW or vy >= Speed.LOW

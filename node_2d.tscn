@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c20aaf06p0be6"]
 
+[ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
 [ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
@@ -35,25 +36,25 @@ func _physics_process(delta: float) -> void:
 		
 
 	move_and_slide() #idk what this does 
-	SPEED += (delta * delta * delta) * (10000/2)
+	SPEED += (delta * delta * delta) * 5000.0
 
 
 func _ready():
 	direction = Vector2.LEFT
 
-func _on_pong_1_body_entered(body: Node2D) -> void:
+func _on_pong_1_body_entered(_body: Node2D) -> void:
 	direction.x = 1
 	rotation = deg_to_rad(180)
 	#shpata.rotation = deg_to_rad(180)
 
-func _on_pong_2_body_entered(body: Node2D) -> void:
+func _on_pong_2_body_entered(_body: Node2D) -> void:
 	direction.x = -1
 	rotation = 0
 	#shpata.rotation = 0
 
 
 #pom pelqen qe 2 funksjone per tnjejtin sen ama me minus 
-func _on_tavani_body_entered(body: Node2D) -> void: 
+func _on_tavani_body_entered(_body: Node2D) -> void: 
 	GlobalScript.playerCanMove = false
 	direction.y = -1
 	velocity.y = bounce
@@ -64,7 +65,7 @@ func _on_tavani_body_entered(body: Node2D) -> void:
 	await get_tree().create_timer(.5).timeout #timer code
 	GlobalScript.playerCanMove = true
 
-func _on_toka_body_entered(body: Node2D) -> void:
+func _on_toka_body_entered(_body: Node2D) -> void:
 	GlobalScript.playerCanMove = false
 	direction.y = 1
 	velocity.y = -(bounce) #dont change value pls it breaks floor bounce nuk e di pse punon qashtu
@@ -100,12 +101,12 @@ point_count = 2
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
 
-[sub_resource type="Gradient" id="Gradient_kdubu"]
+[sub_resource type="Gradient" id="Gradient_nr8wp"]
 offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
 colors = PackedColorArray(1, 1, 1, 0.19607843, 1, 1, 1, 0.36862746, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_d21ai"]
-gradient = SubResource("Gradient_kdubu")
+gradient = SubResource("Gradient_nr8wp")
 width = 6
 fill = 1
 fill_from = Vector2(0.47863248, 0.6196581)
@@ -117,6 +118,7 @@ size = Vector2(143.40796, 12)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
+script = ExtResource("1_0h7mo")
 
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
 position = Vector2(-528, 5)
@@ -158,7 +160,7 @@ wait_time = 3.0
 one_shot = true
 script = ExtResource("6_ir8iy")
 
-[node name="PONG1" type="Area2D" parent="." unique_id=2121771423]
+[node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
 
@@ -191,7 +193,7 @@ script = ExtResource("5_q6r6c")
 [node name="Gjujtesi" type="Node2D" parent="PONG1" unique_id=1713691972]
 position = Vector2(555, 6)
 
-[node name="PONG2" type="Area2D" parent="." unique_id=406531079]
+[node name="PONG2" type="Area2D" parent="." unique_id=406531079 groups=["paddles"]]
 position = Vector2(560, -10)
 script = ExtResource("3_epypp")
 

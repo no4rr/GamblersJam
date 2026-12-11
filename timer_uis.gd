@@ -6,12 +6,10 @@ extends Control
 @onready var slowmo_cooldown: Timer = $"../Shoki/powers/slowmo_cooldown"
 @onready var slowmo_cooldown_ui: Label = $slowmo_cooldown
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not shpata_timer.is_stopped():
 		shpata_timer_ui.text = "%.2f" % shpata_timer.time_left
 	if not dash_cooldown.is_stopped():
