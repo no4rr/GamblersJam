@@ -9,8 +9,9 @@
 [ext_resource type="Script" uid="uid://eqljctug15lw" path="res://dash_cooldown.gd" id="5_4d7sh"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="Script" uid="uid://cudf6aeykecsc" path="res://slowmo_cooldown.gd" id="6_ir8iy"]
-[ext_resource type="PackedScene" uid="uid://bt3mtludh1rod" path="res://options.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 [ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
+[ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -35,7 +36,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide() #idk what this does 
 	SPEED += (delta * delta * delta) * (10000/2)
-	print(velocity)
 
 
 func _ready():
@@ -112,7 +112,6 @@ fill_from = Vector2(0.47863248, 0.6196581)
 size = Vector2(143.40796, 12)
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
-position = Vector2(-227, -22)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
@@ -309,6 +308,7 @@ offset_bottom = -281.0
 wait_time = 600.0
 one_shot = true
 autostart = true
+script = ExtResource("12_nr8wp")
 
 [connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
 [connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]

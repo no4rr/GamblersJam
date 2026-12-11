@@ -7,9 +7,10 @@ signal dash_cooldown_start
 
 var shoki_start_speed = 400
 
-var has_slowmo = true
-var has_dash = true
-var has_shield = true
+var has_slowmo = false
+var has_dash = false
+var has_shield = false
+var has_sword = false
 
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("slowmo") and has_slowmo:
@@ -32,7 +33,6 @@ func dash() -> void:
 	dash_cooldown_start.emit()
 	
 func _on_timer_timeout() -> void:
-	print ("timer ended")
 	Engine.time_scale = 1
 	shoki.SPEED = shoki_start_speed
 
