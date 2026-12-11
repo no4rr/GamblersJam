@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bym3fpk0mbaqx"]
+
+[ext_resource type="Script" uid="uid://c0cfmky86bbqi" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="2_7vrkn"]
+
+[node name="MainMenu" type="Node2D" unique_id=302179622]
+script = ExtResource("1_06t4h")
+
+[node name="ButtonManager" type="Control" parent="." unique_id=877696275]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="Button" parent="ButtonManager" unique_id=524182717]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 355.0
+offset_right = 576.0
+offset_bottom = 386.0
+text = "Start"
+
+[node name="options" type="Button" parent="ButtonManager" unique_id=1340647916]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 398.0
+offset_right = 591.0
+offset_bottom = 429.0
+text = "Options"
+
+[node name="Label" type="Label" parent="." unique_id=1849102229]
+offset_left = 515.0
+offset_top = 290.0
+offset_right = 594.0
+offset_bottom = 313.0
+text = "PONGIUM"
+
+[node name="Options" parent="." unique_id=1415891382 instance=ExtResource("2_7vrkn")]
+visible = false
+offset_left = 260.0
+offset_top = 170.0
+offset_right = 260.0
+offset_bottom = 170.0
+
+[connection signal="pressed" from="ButtonManager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ButtonManager/options" to="Options" method="_on_options_pressed"]

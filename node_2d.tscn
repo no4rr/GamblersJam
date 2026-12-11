@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_q6r6c"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -158,7 +159,7 @@ z_index = -1
 position = Vector2(15, 66)
 amount = 50
 texture = SubResource("GradientTexture2D_d21ai")
-lifetime = 0.09999999999999999
+lifetime = 0.1
 gravity = Vector2(0, 0)
 color = Color(1, 1, 1, 0.21568628)
 script = ExtResource("5_q6r6c")
@@ -191,7 +192,7 @@ z_index = -1
 position = Vector2(15, 66)
 amount = 50
 texture = SubResource("GradientTexture2D_d21ai")
-lifetime = 0.09999999999999999
+lifetime = 0.1
 gravity = Vector2(0, 0)
 color = Color(1, 1, 1, 0.21568628)
 script = ExtResource("5_q6r6c")
@@ -212,7 +213,23 @@ scale = Vector2(8.04, 1)
 position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
 
+[node name="pause" type="Button" parent="." unique_id=878621239]
+offset_left = -571.0
+offset_top = -312.0
+offset_right = -516.0
+offset_bottom = -281.0
+text = "pause
+"
+
+[node name="Options" parent="." unique_id=1415891382 instance=ExtResource("6_kdubu")]
+visible = false
+offset_left = -294.0
+offset_top = -210.0
+offset_right = -294.0
+offset_bottom = -210.0
+
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="body_entered" from="PONG2" to="Shoki" method="_on_pong_2_body_entered"]
 [connection signal="body_entered" from="Tavani" to="Shoki" method="_on_tavani_body_entered"]
 [connection signal="body_entered" from="Toka" to="Shoki" method="_on_toka_body_entered"]
+[connection signal="pressed" from="pause" to="Options" method="_on_button_pressed"]
