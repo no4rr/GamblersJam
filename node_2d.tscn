@@ -14,7 +14,8 @@ var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
 # bro esht veq ni array me dy vlera its not that deep 
 var last_direction:float
-	
+
+
 # a perdorim typing quirks me dit kush po fol xD 
 #PO :3
 func _physics_process(delta: float) -> void:
@@ -25,6 +26,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = direction_y * SPEED
 		else:
 			velocity.y = move_toward(velocity.y, 0, SPEED)
+	print(GlobalScript.dead)
 
 	move_and_slide() #idk what this does 
 	SPEED += (delta * delta * delta) * (10000/2)
@@ -70,6 +72,9 @@ func _on_toka_body_entered(body: Node2D) -> void:
 		tween.tween_property(self, \"velocity:y\", 0, .5)
 		await get_tree().create_timer(.5).timeout
 		GlobalScript.playerCanMove = true
+		
+func _on_bullet_hit_area_entered(area: Area2D) -> void:
+	GlobalScript.dead = true
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
@@ -114,7 +119,6 @@ position = Vector2(-105, -11)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
-zoom = Vector2(0.81, 0.81)
 
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
 position = Vector2(-528, 5)

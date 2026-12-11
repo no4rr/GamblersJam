@@ -2,6 +2,7 @@ extends Node
 
 var canShoot = false
 var playerCanMove = true
+var dead = false
 
 signal paddleHit(count)
 

@@ -32,16 +32,39 @@ func _on_pong_2_facing() -> void:
 	move_and_slide()
 "
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_8h00p"]
-radius = 4.1231055
+[sub_resource type="GDScript" id="GDScript_bbdvs"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
+radius = 5.0
 
 [node name="Projectiles" type="CharacterBody2D" unique_id=926237459]
 script = SubResource("GDScript_3jmvb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726568212]
-shape = SubResource("CircleShape2D_8h00p")
+[node name="bulletHit" type="Area2D" parent="." unique_id=2049837975]
+script = SubResource("GDScript_bbdvs")
 
-[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1646743827]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bulletHit" unique_id=444139589]
+shape = SubResource("CircleShape2D_3jmvb")
+
+[node name="Sprite2D" type="Sprite2D" parent="bulletHit/CollisionShape2D" unique_id=1646743827]
 position = Vector2(0, -1.0430813e-06)
 scale = Vector2(0.05468779, 0.062500015)
 texture = ExtResource("1_bbdvs")
+
+[connection signal="area_entered" from="bulletHit" to="." method="_on_bullet_hit_area_entered"]
