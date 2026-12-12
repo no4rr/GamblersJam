@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://cnrnb34lkrm0x" path="res://boss_paddle_particles.gd" id="3_etj48"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="4_ry61v"]
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
-[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="9_ry61v"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
 [ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="13_1s1j2"]
+[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" uid="uid://bvre38knp15qs" path="res://boss_health_bar.tscn" id="21_hp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
 size = Vector2(27, 129.25)
@@ -199,82 +200,15 @@ position = Vector2(1186, 326)
 scale = Vector2(8.04, 1)
 shape = SubResource("RectangleShape2D_kles1")
 
-[node name="game_ui" type="Control" parent="." unique_id=2043642246]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 487.0
-offset_top = 906.0
-offset_right = 527.0
-offset_bottom = 946.0
-script = ExtResource("9_ry61v")
-
-[node name="Label2" type="Label" parent="game_ui" unique_id=962439734]
-layout_mode = 0
-offset_left = -71.0
-offset_top = -302.0
-offset_right = 46.0
-offset_bottom = -279.0
-text = "dash cooldown"
-
-[node name="Label3" type="Label" parent="game_ui" unique_id=1623456356]
-layout_mode = 0
-offset_left = 157.0
-offset_top = -305.0
-offset_right = 297.0
-offset_bottom = -256.0
-text = "slowmo cooldown
-"
-
-[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=1521216158]
-layout_mode = 0
-offset_left = 68.0
-offset_top = -298.0
-offset_right = 108.0
-offset_bottom = -275.0
-
-[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=92156727]
-layout_mode = 0
-offset_left = 320.0
-offset_top = -304.0
-offset_right = 360.0
-offset_bottom = -281.0
-
-[node name="Label" type="Label" parent="game_ui" unique_id=1549173499]
-layout_mode = 0
-offset_left = -367.0
-offset_top = -304.0
-offset_right = -327.0
-offset_bottom = -281.0
-text = "boss health
-"
-
-[node name="hp" type="Label" parent="game_ui" unique_id=902315109]
-layout_mode = 0
-offset_left = -258.0
-offset_top = -302.0
-offset_right = -218.0
-offset_bottom = -279.0
-
-[node name="Label4" type="Label" parent="game_ui" unique_id=891829816]
-layout_mode = 0
-offset_left = 405.0
-offset_top = -302.0
-offset_right = 531.0
-offset_bottom = -279.0
-text = "shield cooldown"
-
-[node name="shield cooldown" type="Label" parent="game_ui" unique_id=2114327026]
-layout_mode = 0
-offset_left = 549.0
-offset_top = -306.0
-offset_right = 589.0
-offset_bottom = -283.0
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=831545724]
 position = Vector2(578, 323)
 script = ExtResource("12_h3lj5")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
+
+[node name="AbilityBar" parent="." unique_id=812033273 instance=ExtResource("20_bar")]
+
+[node name="BossHealthBar" parent="." unique_id=1684114100 instance=ExtResource("21_hp")]
 
 [connection signal="death" from="PONG1" to="Camera2D" method="_on_pong_1_death"]
 [connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]

@@ -7,7 +7,7 @@ var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=450, SECOND=300, THIRD=150, LAST = 599}
+enum SpawnTimes {FIRST=599, SECOND=595, THIRD=590, LAST = 585}
 
 func _process(_delta: float) -> void:
 	if not dash_emitted and time_left <= SpawnTimes.FIRST:
@@ -26,9 +26,25 @@ func _process(_delta: float) -> void:
 		spawn_item("sword")
 		shpata_emitted = true
 		
-func spawn_item(type: String)-> void:
+func spawn_item(type: String) -> void:
 	var instance = item.instantiate()
-	instance.position = Vector2(0.0,0.0)
+	instance.position = Vector2.ZERO
+
+	var sprite: Sprite2D = instance.get_node("Sprite2D")
+	var target_width: float = 32.0
+
+	var new_tex: Texture2D = load("res://Texturat/" + type + ".png")
+	var img: Image = new_tex.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var used: Rect2i = img.get_used_rect()
+
+	sprite.texture = new_tex
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(used)
+
+	var s: float = target_width / used.size.x
+	sprite.scale = Vector2(s, s)
+
 	instance.type = type
 	add_child(instance)
-	

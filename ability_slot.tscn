@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ability_slot.gd" id="1_au03e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51saw"]
+bg_color = Color(0.08, 0.08, 0.1, 0.9)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_80eqn"]
+colors = PackedColorArray(0, 0, 0, 0.7, 0, 0, 0, 0.7)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2uktn"]
+gradient = SubResource("Gradient_80eqn")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3p1ig"]
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cdt6y"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+bg_color = Color(0.08, 0.08, 0.1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[node name="AbilitySlot" type="Panel" unique_id=1496657462]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_51saw")
+script = ExtResource("1_au03e")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1976677508]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 54.0
+offset_bottom = 54.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sweep" type="TextureProgressBar" parent="." unique_id=919917636]
+visible = false
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 5
+texture_progress = SubResource("GradientTexture2D_2uktn")
+
+[node name="Time" type="Label" parent="." unique_id=1267350544]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1322999963]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Border" type="Panel" parent="." unique_id=1032265010]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3p1ig")
+
+[node name="KeyBadge" type="PanelContainer" parent="." unique_id=1523270921]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cdt6y")
+
+[node name="Key" type="Label" parent="KeyBadge" unique_id=1817808497]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "E"
+horizontal_alignment = 1
