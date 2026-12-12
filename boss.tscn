@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bvre38knp15qs" path="res://boss_health_bar.tscn" id="21_hp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
-size = Vector2(27, 129.25)
+size = Vector2(36.666668, 129.25)
 
 [sub_resource type="Gradient" id="Gradient_kdubu"]
 offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
@@ -91,7 +91,7 @@ scale = Vector2(1.8, 1.8)
 script = ExtResource("1_ef0k6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1224748378]
-position = Vector2(-3.5, 0.625)
+position = Vector2(-8.333334, 0.625)
 shape = SubResource("RectangleShape2D_we8h1")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=515864689]
