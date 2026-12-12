@@ -24,6 +24,10 @@ GlobalScript="*uid://cviidcgb6aavo"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="res://bit5x3.ttf"
+
 [input]
 
 ui_accept={

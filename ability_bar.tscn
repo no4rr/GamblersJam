@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ability_bar.gd" id="1_a1cgp"]
+[ext_resource type="PackedScene" path="res://ability_slot.tscn" id="2_3xqcq"]
+[ext_resource type="Texture2D" path="res://Texturat/slowmo.png" id="3_h2mb7"]
+[ext_resource type="Texture2D" path="res://Texturat/shield.png" id="4_hhjd7"]
+[ext_resource type="Texture2D" path="res://Texturat/dash.png" id="5_gj6wj"]
+[ext_resource type="Texture2D" path="res://Texturat/sword.png" id="6_npalw"]
+
+[node name="AbilityBar" type="CanvasLayer" unique_id=1154349749]
+script = ExtResource("1_a1cgp")
+
+[node name="Slots" type="HBoxContainer" parent="." unique_id=1663579682]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 78.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Slowmo" parent="Slots" unique_id=1496657462 instance=ExtResource("2_3xqcq")]
+layout_mode = 2
+icon = ExtResource("3_h2mb7")
+
+[node name="Shield" parent="Slots" unique_id=1414415349 instance=ExtResource("2_3xqcq")]
+layout_mode = 2
+ability = "shield"
+icon = ExtResource("4_hhjd7")
+key = "Q"
+
+[node name="Dash" parent="Slots" unique_id=1925653040 instance=ExtResource("2_3xqcq")]
+layout_mode = 2
+ability = "dash"
+icon = ExtResource("5_gj6wj")
+key = "SHIFT"
+
+[node name="Sword" parent="Slots" unique_id=165832916 instance=ExtResource("2_3xqcq")]
+layout_mode = 2
+ability = "sword"
+icon = ExtResource("6_npalw")
+key = "SPACE"
