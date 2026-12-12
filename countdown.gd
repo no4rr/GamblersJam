@@ -11,5 +11,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	visible = not get_tree().paused
 
-	var seconds := ceili(timer.time_left)
-	label.text = "%d:%02d" % [seconds / 60, seconds % 60]
+	var seconds := timer.time_left
+	var fake_seconds = ceili(seconds * 1.57)
+	label.text = "%d:%02d" % [fake_seconds / 60, fake_seconds % 60]

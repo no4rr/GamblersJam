@@ -21,6 +21,10 @@ var on_split: Callable
 
 var age := 0.0
 var aimed := false
+var glow := Sprite2D.new()
+
+static var glow_texture: GradientTexture2D
+static var glow_material: CanvasItemMaterial
 
 
 func _ready() -> void:
@@ -31,6 +35,22 @@ func _ready() -> void:
 	col.shape = shape
 	add_child(col)
 	body_entered.connect(_on_body_entered)
+
+	if glow_texture == null:
+		var gradient := Gradient.new()
+		gradient.colors = [Color(1, 1, 1, 0.2), Color(1, 1, 1, 0)]
+		glow_texture = GradientTexture2D.new()
+		glow_texture.gradient = gradient
+		glow_texture.fill = GradientTexture2D.FILL_RADIAL
+		glow_texture.fill_from = Vector2(0.5, 0.5)
+		glow_texture.fill_to = Vector2(0.5, 0.0)
+		glow_material = CanvasItemMaterial.new()
+		glow_material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.texture = glow_texture
+	glow.material = glow_material
+	glow.scale = Vector2.ONE * radius * 8.0 / glow_texture.width
+	glow.show_behind_parent = true
+	add_child(glow)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,6 +89,7 @@ func _draw() -> void:
 	var c := color
 	if split_after >= 0.0 and warn_time > 0.0:
 		c = color.lerp(warn_color, clampf((age - split_after + warn_time) / warn_time, 0.0, 1.0))
+	glow.modulate = c
 	draw_circle(Vector2.ZERO, radius, c)
 	draw_circle(Vector2.ZERO, radius * 0.5, Color.WHITE)
 
@@ -81,5 +102,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if powers and powers.shielding:
 		queue_free()
 		return
+	if powers and powers.dashing:
+		return
+	var die = body.get_node_or_null("die")
+	if die:
+		die.bullet_hit()
 	hit_player.emit()
 	queue_free()

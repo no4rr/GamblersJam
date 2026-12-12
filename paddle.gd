@@ -40,7 +40,8 @@ func _on_paddle_hit(count: int):
 
 func _on_shoot_time_timeout():
 	if unlocked and is_facing_paddle():
-		shoot()
+		#shoot()
+		pass
 	start_random_timer()
 
 

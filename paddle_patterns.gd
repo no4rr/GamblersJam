@@ -11,21 +11,22 @@ static var last_counted_frame := -1
 @export var windup := 0.25
 @export var pause_between_patterns := 0.4
 @export var finish_pattern_when_faced := true
-@export var start_speed := 110.0
+@export var start_speed := 80.0
 @export var full_speed := 110.0
 @export var levels_to_full := 4
 @export var minutes_to_full_speed := 10.0
-@export var start_density := 0.35
+@export var start_density := 0.22
 @export var bullet_color := Color(1, 1, 0.5)
+@export var max_level_color := Color(1, 0.1, 0.1)
 @export var kill_on_hit := false
 @export var bullet_size := 6.0
 @export var bomb_color := Color(1, 0.78, 0.35)
-@export var bomb_every := 3
-@export var wall_gap_extra := 24.0
+@export var bomb_every := 6
+@export var wall_gap_extra := 36.0
 @export var wall_count := 4
 @export var wall_interval_min := 1.4
 @export var wall_interval_max := 1.8
-@export var spawn_offset := 50.0
+@export var spawn_offset := 30.0
 @export var clear_radius := 110.0
 @export var clear_when_shoki_within := 300.0
 
@@ -385,12 +386,12 @@ func fire(angle_deg: float, speed: float, curve := 0.0, extra := {}) -> void:
 			b.set_meta("wall_from", extra[key])
 		else:
 			b.set(key, extra[key])
+	b.color = b.color.lerp(max_level_color, level())
 	b.hit_player.connect(_on_bullet_hit)
 	get_tree().current_scene.add_child(b)
 
 
 func _on_bullet_hit() -> void:
-	print("taken dmg")
 	player_hit.emit()
 	if kill_on_hit:
 		GlobalScript.dead = true

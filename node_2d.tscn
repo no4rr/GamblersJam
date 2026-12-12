@@ -12,8 +12,9 @@
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="7_nr8wp"]
 [ext_resource type="Script" uid="uid://cvhsgqbgltpfi" path="res://paddle_patterns.gd" id="9_x0ka3"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://dinoolr0npacx" path="res://Texturat/wallpaper.jpg" id="15_d2bti"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
-[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" uid="uid://ywllmpsxnm62" path="res://ability_bar.tscn" id="20_bar"]
 [ext_resource type="PackedScene" path="res://countdown.tscn" id="21_count"]
 [ext_resource type="Script" uid="uid://dolj7st3q3omm" path="res://start_prompt.gd" id="22_start"]
 
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = move_toward(velocity.y, 0, speed)
 
 	move_and_slide() #idk what this does 
-	speed += (delta * delta * delta) * (10000/2)
+	#speed += (delta * delta * delta) * (10000/2)
 
 
 func _ready():
@@ -51,14 +52,12 @@ func _on_pong_1_body_entered(body: Node2D) -> void:
 		direction.x = 1
 		rotation = deg_to_rad(180)
 		GlobalScript.timesPaddleHit +=1
-	print(GlobalScript.timesPaddleHit)
 
 func _on_pong_2_body_entered(body: Node2D) -> void:
 	if body.name == \"Shoki\":
 		direction.x = -1
 		rotation = 0
 		GlobalScript.timesPaddleHit +=1
-	print(GlobalScript.timesPaddleHit)
 
 #pom pelqen qe 2 funksjone per tnjejtin sen ama me minus 
 #wallahi mvyjke sdisha qysh tjeter
@@ -120,6 +119,7 @@ signal died
 const BULLET := preload(\"res://pattern_bullet.gd\")
 const PATTERNS := preload(\"res://paddle_patterns.gd\")
 @onready var powers: Node2D = $\"../powers\"
+const HP_UI := preload(\"res://hp_ui.gd\")
 
 @export var enabled := true
 @export var hit_radius := 0.0
@@ -128,19 +128,29 @@ const PATTERNS := preload(\"res://paddle_patterns.gd\")
 @export_file(\"*.tscn\") var scene_after_death := \"\"
 @export var death_shake := 15.0
 @export var shake_fade := 30.0
+@export var invincible_time := 1.0
 
 @onready var player: Node2D = get_parent()
 
 var is_dead := false
 var shake := 0.0
 var cam: Camera2D
+var hp := 1
+var invincible := 0.0
+var hp_ui: CanvasLayer
 
 
 func _ready() -> void:
-	pass
-	#GlobalScript.dead = false
-	#if hit_radius <= 0.0:
-		#hit_radius = player_radius()
+	
+	GlobalScript.dead = false
+	if hit_radius <= 0.0:
+		hit_radius = player_radius()
+	hp = GlobalScript.max_hp
+	if hp > 1:
+		hp_ui = HP_UI.new()
+		hp_ui.max_hp = hp
+		hp_ui.hp = hp
+		add_child(hp_ui)
 
 
 func _process(delta: float) -> void:
@@ -162,7 +172,11 @@ func start_shake() -> void:
 		shake = death_shake
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if invincible > 0.0:
+		invincible -= delta
+		player.modulate.a = 0.3 if invincible > 0.0 and fmod(invincible, 0.2) > 0.1 else 1.0
+		return
 	if not enabled or is_dead:
 		return
 	var powers = player.get_node_or_null(\"powers\")
@@ -172,13 +186,22 @@ func _physics_process(_delta: float) -> void:
 		return
 	for b in get_tree().current_scene.get_children():
 		if b.get_script() == BULLET and b.global_position.distance_to(player.global_position) < b.radius + hit_radius:
-			die()
+			b.queue_free()
+			bullet_hit()
 			return
 
 
 func bullet_hit() -> void:
-	if enabled and not is_dead:
+	if not enabled or is_dead or invincible > 0.0:
+		return
+	hp -= 1
+	if hp_ui:
+		hp_ui.hp = hp
+	if hp <= 0:
 		die()
+	else:
+		invincible = invincible_time
+		start_shake()
 
 
 func die() -> void:
@@ -235,10 +258,11 @@ border_color = Color(0.85, 0.85, 0.9, 1)
 [node name="Node2D" type="Node2D" unique_id=977857486]
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
-offset_left = -577.0
-offset_top = -361.0
-offset_right = -537.0
-offset_bottom = -321.0
+offset_left = -587.0
+offset_top = -351.0
+offset_right = -547.0
+offset_bottom = -311.0
+scale = Vector2(29.32, 17.839998)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
@@ -272,7 +296,7 @@ script = ExtResource("3_q6r6c")
 script = ExtResource("3_d21ai")
 
 [node name="slowmo_duration" type="Timer" parent="Shoki/powers" unique_id=429967444]
-wait_time = 0.3
+wait_time = 0.5
 one_shot = true
 
 [node name="dash_duration" type="Timer" parent="Shoki/powers" unique_id=1776085958]
@@ -292,7 +316,7 @@ wait_time = 0.3
 one_shot = true
 
 [node name="shield_duration" type="Timer" parent="Shoki/powers" unique_id=1619091147]
-wait_time = 0.3
+wait_time = 0.6
 one_shot = true
 
 [node name="shield_cooldown" type="Timer" parent="Shoki/powers" unique_id=840762131]
@@ -344,6 +368,7 @@ script = ExtResource("5_q6r6c")
 
 [node name="gjujefortobondi" type="Node2D" parent="PONG1" unique_id=1159226200]
 script = ExtResource("9_x0ka3")
+wall_gap_extra = 30.0
 
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079 groups=["paddles"]]
 position = Vector2(560, -10)
@@ -415,7 +440,7 @@ offset_right = -294.0
 offset_bottom = -210.0
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
-wait_time = 600.0
+wait_time = 420.0
 one_shot = true
 autostart = true
 script = ExtResource("12_nr8wp")
@@ -482,6 +507,15 @@ theme_override_font_sizes/font_size = 24
 text = "TO START"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=678027610]
+z_index = -7
+offset_left = -936.0
+offset_top = 473.0
+offset_right = 144.0
+offset_bottom = 2393.0
+rotation = -1.5677463
+texture = ExtResource("15_d2bti")
 
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]

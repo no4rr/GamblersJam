@@ -12,6 +12,29 @@ func _process(delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
+	_show_difficulty(true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and $Panel.visible:
+		_show_difficulty(false)
+
+
+func _show_difficulty(open: bool) -> void:
+	$Panel.visible = open
+	$ButtonManager.visible = not open
+
+
+func _on_normal_pressed() -> void:
+	_start_game(3)
+
+
+func _on_hard_pressed() -> void:
+	_start_game(1)
+
+
+func _start_game(hp: int) -> void:
+	GlobalScript.max_hp = hp
 	preload("res://paddle_patterns.gd").current_level = 0
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://node_2d.tscn")

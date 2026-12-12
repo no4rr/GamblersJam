@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0cfmky86bbqi" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="2_7vrkn"]
-[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="2_fu7sn"]
+[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="2_fu7sn"]
 
 [node name="MainMenu" type="Node2D" unique_id=302179622]
 script = ExtResource("1_06t4h")
@@ -45,5 +45,41 @@ offset_top = 170.0
 offset_right = 260.0
 offset_bottom = 170.0
 
+[node name="Panel" type="Panel" parent="." unique_id=938588017]
+visible = false
+offset_left = 415.0
+offset_top = 330.0
+offset_right = 695.0
+offset_bottom = 490.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1207734519]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBox" unique_id=856792878]
+layout_mode = 2
+text = "Select difficulty"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Panel/VBox" unique_id=1841557577]
+layout_mode = 2
+text = "Normal"
+
+[node name="Button2" type="Button" parent="Panel/VBox" unique_id=1443478176]
+layout_mode = 2
+text = "I will never get hit"
+
 [connection signal="pressed" from="ButtonManager/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="ButtonManager/options" to="Options" method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/VBox/Button" to="." method="_on_normal_pressed"]
+[connection signal="pressed" from="Panel/VBox/Button2" to="." method="_on_hard_pressed"]

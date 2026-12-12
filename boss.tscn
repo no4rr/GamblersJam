@@ -224,6 +224,10 @@ scale = Vector2(35, 21.338)
 
 [node name="AbilityBar" parent="." unique_id=812033273 instance=ExtResource("20_bar")]
 
+[node name="Slots" parent="AbilityBar" index="0"]
+offset_top = -118.0
+offset_bottom = -54.0
+
 [node name="BossHealthBar" parent="." unique_id=1684114100 instance=ExtResource("21_hp")]
 
 [connection signal="death" from="PONG1" to="Camera2D" method="_on_pong_1_death"]

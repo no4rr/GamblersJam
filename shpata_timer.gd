@@ -8,9 +8,11 @@ var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=599, SECOND=598, THIRD=597, LAST = 1}
-enum LevelTimes {LEVEL1 = 500, LEVEL2 = 400, LEVEL3 = 300, LEVEL4 = 200}
+enum SpawnTimes {FIRST=360, SECOND=300, THIRD=240, LAST = 1}
+enum LevelTimes {LEVEL1 = 330, LEVEL2 = 240, LEVEL3 = 150, LEVEL4 = 60}
 
+func _ready() -> void:
+	gjujefortobondi.current_level = 0
 
 func _process(_delta: float) -> void:
 	if not dash_emitted and time_left <= SpawnTimes.FIRST:

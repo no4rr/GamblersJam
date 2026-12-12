@@ -1,24 +1,27 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ywllmpsxnm62"]
 
-[ext_resource type="Script" path="res://ability_bar.gd" id="1_a1cgp"]
+[ext_resource type="Script" uid="uid://c7d6lf7c08gb7" path="res://ability_bar.gd" id="1_a1cgp"]
 [ext_resource type="PackedScene" path="res://ability_slot.tscn" id="2_3xqcq"]
-[ext_resource type="Texture2D" path="res://Texturat/slowmo.png" id="3_h2mb7"]
-[ext_resource type="Texture2D" path="res://Texturat/shield.png" id="4_hhjd7"]
-[ext_resource type="Texture2D" path="res://Texturat/dash.png" id="5_gj6wj"]
-[ext_resource type="Texture2D" path="res://Texturat/sword.png" id="6_npalw"]
+[ext_resource type="Texture2D" uid="uid://k7sdsr3r34k1" path="res://Texturat/slowmo.png" id="3_h2mb7"]
+[ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="4_hhjd7"]
+[ext_resource type="Texture2D" uid="uid://mnm5yvemn6bp" path="res://Texturat/dash.png" id="5_gj6wj"]
+[ext_resource type="Texture2D" uid="uid://bmptw25abw1dr" path="res://Texturat/sword.png" id="6_npalw"]
 
 [node name="AbilityBar" type="CanvasLayer" unique_id=1154349749]
 script = ExtResource("1_a1cgp")
 
 [node name="Slots" type="HBoxContainer" parent="." unique_id=1663579682]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -300.0
-offset_top = 14.0
-offset_right = -14.0
-offset_bottom = 78.0
-grow_horizontal = 0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -143.0
+offset_top = -88.0
+offset_right = 143.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 2

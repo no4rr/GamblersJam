@@ -25,6 +25,20 @@ var dashing = false
 
 
 func _ready() -> void:
+	var gradient := Gradient.new()
+	gradient.colors = [Color.WHITE, Color.BLACK]
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(0.5, 0.0)
+	texture.width = 256
+	texture.height = 256
+	var light := PointLight2D.new()
+	light.texture = texture
+	light.energy = 0.8
+	shoki.add_child.call_deferred(light)
+	
 	if get_tree().current_scene.name == "boss":
 		has_sword = true
 		has_dash = true 
@@ -70,8 +84,8 @@ func dash() -> void:
 		shoki.velocity = direction.normalized() * dash_speed_boss
 	else:
 		shoki.speed += dash_speed
-		dash_duration.start()
 	
+	dash_duration.start()
 	dash_cooldown.start()
 
 	
@@ -102,7 +116,8 @@ func _on_slowmo_duration_timeout() -> void:
 
 func _on_dash_duration_timeout() -> void:
 	dashing = false
-	shoki.speed -= dash_speed
+	if get_tree().current_scene.name != "boss":
+		shoki.speed -= dash_speed
 
 func _on_shield_duration_timeout() -> void:
 	shoki.get_node("Shield").visible = false
