@@ -9,8 +9,9 @@
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_q6r6c"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
-[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
+[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" path="res://countdown.tscn" id="21_count"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -153,10 +154,10 @@ size = Vector2(143.40796, 12)
 [node name="Node2D" type="Node2D" unique_id=977857486]
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
-offset_left = -576.0
-offset_top = -326.00003
-offset_right = -536.0
-offset_bottom = -286.00003
+offset_left = -575.0
+offset_top = -320.0
+offset_right = -535.0
+offset_bottom = -280.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
@@ -204,7 +205,7 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
-[node name="sword_duration" type="Timer" parent="Shoki/powers"]
+[node name="sword_duration" type="Timer" parent="Shoki/powers" unique_id=418611671]
 wait_time = 0.3
 one_shot = true
 
@@ -318,87 +319,22 @@ offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
 
-[node name="game_ui" type="Control" parent="." unique_id=854534589]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -119.0
-offset_right = -79.0
-offset_bottom = 40.0
-script = ExtResource("11_hqns4")
-
-[node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
-layout_mode = 0
-offset_left = -294.0
-offset_top = -306.0
-offset_right = -170.0
-offset_bottom = -283.0
-text = "Time till shpata:"
-
-[node name="shpata_timer" type="Label" parent="game_ui" unique_id=1400121655]
-layout_mode = 0
-offset_left = -148.0
-offset_top = -303.0
-offset_right = -108.0
-offset_bottom = -280.0
-
-[node name="Label2" type="Label" parent="game_ui" unique_id=1719067755]
-layout_mode = 0
-offset_left = -71.0
-offset_top = -302.0
-offset_right = 46.0
-offset_bottom = -279.0
-text = "dash cooldown"
-
-[node name="Label3" type="Label" parent="game_ui" unique_id=1289835531]
-layout_mode = 0
-offset_left = 157.0
-offset_top = -305.0
-offset_right = 297.0
-offset_bottom = -256.0
-text = "slowmo cooldown
-"
-
-[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=599033889]
-layout_mode = 0
-offset_left = 68.0
-offset_top = -298.0
-offset_right = 108.0
-offset_bottom = -275.0
-
-[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=1882472820]
-layout_mode = 0
-offset_left = 320.0
-offset_top = -304.0
-offset_right = 360.0
-offset_bottom = -281.0
-
-[node name="Label4" type="Label" parent="game_ui" unique_id=1893095540]
-layout_mode = 0
-offset_left = 405.0
-offset_top = -296.0
-offset_right = 445.0
-offset_bottom = -273.0
-text = "shield cooldown"
-
-[node name="shield cooldown" type="Label" parent="game_ui" unique_id=269446258]
-layout_mode = 0
-offset_left = 549.0
-offset_top = -300.0
-offset_right = 589.0
-offset_bottom = -277.0
-
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
 wait_time = 600.0
 one_shot = true
 autostart = true
 script = ExtResource("12_nr8wp")
 
+[node name="AbilityBar" parent="." unique_id=802487183 instance=ExtResource("20_bar")]
+
+[node name="Countdown" parent="." unique_id=461112369 instance=ExtResource("21_count")]
+
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
-[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/sword_duration" to="Shoki/powers" method="_on_sword_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="facing" from="PONG1" to="Shoki" method="_on_pong_1_facing"]

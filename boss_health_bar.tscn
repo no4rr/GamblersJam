@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bvre38knp15qs"]
+
+[ext_resource type="Script" uid="uid://bac7b7yfsv7o3" path="res://boss_health_bar.gd" id="1_f60yo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ut8qv"]
+bg_color = Color(0.18, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2g3m"]
+bg_color = Color(0.95, 0.85, 0.6, 1)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qxh78"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1rd1n"]
+bg_color = Color(0.82, 0.16, 0.18, 1)
+border_color = Color(1, 1, 1, 1)
+
+[node name="BossHealthBar" type="CanvasLayer" unique_id=575069745]
+script = ExtResource("1_f60yo")
+
+[node name="Bar" type="Control" parent="." unique_id=306993511]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -30.0
+offset_right = 240.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Trail" type="ProgressBar" parent="Bar" unique_id=1478581710]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ut8qv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_a2g3m")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="Health" type="ProgressBar" parent="Bar" unique_id=58752917]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_qxh78")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1rd1n")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="Name" type="Label" parent="Bar" unique_id=1463831374]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "I KEQI"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -14,9 +14,9 @@ signal dealing_dmg
 var dash_speed = 300
 var dash_speed_boss = 1000
 
-var has_slowmo = true
-var has_dash = true
-var has_shield = true
+var has_slowmo = false
+var has_dash = false
+var has_shield = false
 var has_sword = false
 
 var attacking = false
