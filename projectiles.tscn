@@ -38,16 +38,16 @@ script/source = "extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	if body.name == \"Shoki\" and !body.get_child(2).shielding:
+		print(\"taken dmg\")
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
@@ -68,3 +68,4 @@ scale = Vector2(0.05468779, 0.062500015)
 texture = ExtResource("1_bbdvs")
 
 [connection signal="area_entered" from="bulletHit" to="." method="_on_bullet_hit_area_entered"]
+[connection signal="body_entered" from="bulletHit" to="bulletHit" method="_on_body_entered"]

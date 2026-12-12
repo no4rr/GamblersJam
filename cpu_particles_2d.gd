@@ -9,4 +9,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if pong_1.paddle_velocity
+	if pong_1.paddle_velocity:
+		pass

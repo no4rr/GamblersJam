@@ -1,23 +1,27 @@
 extends Node2D
 @onready var shoki: CharacterBody2D = $".."
 @onready var pong_1: Node2D = $"../../PONG1" 
+@onready var slowmo_cooldown: Timer = $slowmo_cooldown
+@onready var dash_cooldown: Timer = $dash_cooldown
+@onready var shield_cooldown: Timer = $shield_cooldown
+@onready var slowmo_duration: Timer = $slowmo_duration
+@onready var dash_duration: Timer = $dash_duration
+@onready var shield_duration: Timer = $shield_duration
+@onready var sword_duration: Timer = $sword_duration
 
-signal power_timer_start
-signal slowmo_cooldown_start
-signal dash_cooldown_start
 signal dealing_dmg
 
 var dash_speed = 300
 var dash_speed_boss = 1000
 
-var shoki_start_speed
-
-var has_slowmo = false
-var has_dash = false
-var has_shield = false
+var has_slowmo = true
+var has_dash = true
+var has_shield = true
 var has_sword = false
 
 var attacking = false
+var shielding = false
+
 
 func _ready() -> void:
 	if get_tree().current_scene.name == "boss":
@@ -32,6 +36,9 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("dash") and has_dash:
 		dash()
+	
+	if Input.is_action_just_pressed("shield") and has_shield:
+		shield()
 		
 	if Input.is_action_just_pressed("ui_accept") and has_sword:
 		attack()
@@ -39,21 +46,25 @@ func _process(_delta: float) -> void:
 func slowmo() -> void:
 	has_slowmo = false
 	Engine.time_scale = 0.5
-	power_timer_start.emit()
-	slowmo_cooldown_start.emit()
+	slowmo_duration.start()
+	slowmo_cooldown.start()
+
+func shield() -> void:
+	has_shield = false
+	shielding = true
+	shield_duration.start()
+	shield_cooldown.start()
 	
 func dash() -> void:
 	has_dash = false
-	
-	shoki_start_speed = shoki.speed
 	
 	if get_tree().current_scene.name == "boss":
 		shoki.velocity = shoki.velocity.normalized() * dash_speed_boss
 	else:
 		shoki.speed += dash_speed
+		dash_duration.start()
 	
-	power_timer_start.emit()
-	dash_cooldown_start.emit()
+	dash_cooldown.start()
 
 	
 func attack() -> void:
@@ -61,6 +72,8 @@ func attack() -> void:
 	var trail = shpata.get_node("sword_trail")
 	var tween = create_tween()
 	
+	has_sword = false
+	sword_duration.start()
 	toggle_attack()
 	
 	#animacioni
@@ -71,19 +84,31 @@ func attack() -> void:
 	tween.tween_callback(toggle_attack)
 	tween.tween_property(shpata, "rotation", deg_to_rad(-90), 0.07)
 	
-	
-	
 func toggle_attack() -> void:
 	attacking = not attacking
 	
-func _on_timer_timeout() -> void:
+func _on_slowmo_duration_timeout() -> void:
 	Engine.time_scale = 1
-	if get_tree().current_scene.name != "boss":
-		shoki.speed = shoki_start_speed 
-	#shoki.velocity = shoki.velocity.normalized() * shoki_start_speed
+
+func _on_dash_duration_timeout() -> void:
+	shoki.speed -= dash_speed
+
+func _on_shield_duration_timeout() -> void:
+	shielding = false
 
 func _on_dash_cooldown_timeout() -> void:
 	has_dash = true
 
 func _on_slowmo_cooldown_timeout() -> void:
 	has_slowmo = true
+
+func _on_shield_cooldown_timeout() -> void:
+	has_shield = true
+
+
+
+func _on_sword_duration_timeout() -> void:
+	has_sword = true
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1

@@ -6,9 +6,6 @@
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_ef0k6"]
 [ext_resource type="Script" uid="uid://cnrnb34lkrm0x" path="res://boss_paddle_particles.gd" id="3_etj48"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="4_ry61v"]
-[ext_resource type="Script" uid="uid://cij4edp4ljgpq" path="res://powers_timer.gd" id="5_kles1"]
-[ext_resource type="Script" uid="uid://eqljctug15lw" path="res://dash_cooldown.gd" id="6_etj48"]
-[ext_resource type="Script" uid="uid://cudf6aeykecsc" path="res://slowmo_cooldown.gd" id="7_h3lj5"]
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
 [ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="9_ry61v"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
@@ -45,7 +42,6 @@ func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision:
 		velocity = velocity.bounce(collision.get_normal())
-		print(\"e rroka\")
 
 	speed += speed_gain * delta
 
@@ -151,19 +147,33 @@ script = ExtResource("3_ef0k6")
 [node name="powers" type="Node2D" parent="Shoki" unique_id=1310838529]
 script = ExtResource("4_ry61v")
 
-[node name="Powers_on" type="Timer" parent="Shoki/powers" unique_id=1288167989]
-wait_time = 0.4
-script = ExtResource("5_kles1")
+[node name="shield_cooldown" type="Timer" parent="Shoki/powers" unique_id=1658299832]
+wait_time = 3.0
+one_shot = true
+
+[node name="slowmo_duration" type="Timer" parent="Shoki/powers" unique_id=80078089]
+wait_time = 0.3
+one_shot = true
+
+[node name="dash_duration" type="Timer" parent="Shoki/powers" unique_id=1176448252]
+wait_time = 0.3
+one_shot = true
+
+[node name="sword_duration" type="Timer" parent="Shoki/powers"]
+wait_time = 0.3
+one_shot = true
+
+[node name="shield_duration" type="Timer" parent="Shoki/powers" unique_id=2024229147]
+wait_time = 0.3
+one_shot = true
 
 [node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=805192373]
 wait_time = 3.0
 one_shot = true
-script = ExtResource("6_etj48")
 
 [node name="slowmo_cooldown" type="Timer" parent="Shoki/powers" unique_id=1468999358]
 wait_time = 3.0
 one_shot = true
-script = ExtResource("7_h3lj5")
 
 [node name="shpata" parent="Shoki" unique_id=675845731 instance=ExtResource("9_kles1")]
 
@@ -192,10 +202,10 @@ shape = SubResource("RectangleShape2D_kles1")
 [node name="game_ui" type="Control" parent="." unique_id=2043642246]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 579.0
-offset_top = 908.0
-offset_right = 619.0
-offset_bottom = 948.0
+offset_left = 487.0
+offset_top = 906.0
+offset_right = 527.0
+offset_bottom = 946.0
 script = ExtResource("9_ry61v")
 
 [node name="Label2" type="Label" parent="game_ui" unique_id=962439734]
@@ -245,16 +255,32 @@ offset_top = -302.0
 offset_right = -218.0
 offset_bottom = -279.0
 
+[node name="Label4" type="Label" parent="game_ui" unique_id=891829816]
+layout_mode = 0
+offset_left = 405.0
+offset_top = -302.0
+offset_right = 531.0
+offset_bottom = -279.0
+text = "shield cooldown"
+
+[node name="shield cooldown" type="Label" parent="game_ui" unique_id=2114327026]
+layout_mode = 0
+offset_left = 549.0
+offset_top = -306.0
+offset_right = 589.0
+offset_bottom = -283.0
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=831545724]
 position = Vector2(578, 323)
 script = ExtResource("12_h3lj5")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
 
-[connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
-[connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]
-[connection signal="slowmo_cooldown_start" from="Shoki/powers" to="Shoki/powers/slowmo_cooldown" method="_on_powers_slowmo_cooldown_start"]
-[connection signal="timeout" from="Shoki/powers/Powers_on" to="Shoki/powers" method="_on_timer_timeout"]
+[connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]
+[connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/sword_duration" to="Shoki/powers" method="_on_sword_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
 [connection signal="dealing_dmg" from="Shoki/shpata" to="Camera2D" method="_on_shpata_dealing_dmg"]
