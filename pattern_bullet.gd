@@ -81,4 +81,7 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 		return
 	hit_player.emit()
+	for c in body.get_children():
+		if c.has_method("bullet_hit"):
+			c.bullet_hit()
 	queue_free()

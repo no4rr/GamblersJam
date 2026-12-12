@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="7_nr8wp"]
+[ext_resource type="Script" uid="uid://kh8s2if6f3q8" path="res://bullet_death.gd" id="8_flf07"]
 [ext_resource type="Script" uid="uid://cvhsgqbgltpfi" path="res://paddle_patterns.gd" id="9_x0ka3"]
-[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
@@ -209,6 +209,9 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("16_7vxoj")
 script = ExtResource("7_nr8wp")
 
+[node name="die" type="Node2D" parent="Shoki" unique_id=1373532189]
+script = ExtResource("8_flf07")
+
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
@@ -320,7 +323,6 @@ anchors_preset = 0
 offset_left = -119.0
 offset_right = -79.0
 offset_bottom = 40.0
-script = ExtResource("11_hqns4")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
