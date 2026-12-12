@@ -15,6 +15,7 @@ var paddle_velocity: float = 0.0
 
 var health = 100
 
+signal death
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -41,7 +42,8 @@ func _physics_process(delta: float) -> void:
 		muri2.global_position.x - half_height
 	)
 	
-
+	if health <= 0:
+		death.emit()
 
 func arrival_time() -> float:
 	return absf(shoki.global_position.x - global_position.x) / absf(shoki.velocity.x)

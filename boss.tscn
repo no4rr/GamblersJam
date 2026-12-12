@@ -159,7 +159,7 @@ one_shot = true
 wait_time = 0.3
 one_shot = true
 
-[node name="sword_duration" type="Timer" parent="Shoki/powers"]
+[node name="sword_duration" type="Timer" parent="Shoki/powers" unique_id=590918819]
 wait_time = 0.3
 one_shot = true
 
@@ -276,11 +276,12 @@ script = ExtResource("12_h3lj5")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
 
+[connection signal="death" from="PONG1" to="Camera2D" method="_on_pong_1_death"]
 [connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]
-[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/sword_duration" to="Shoki/powers" method="_on_sword_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
 [connection signal="dealing_dmg" from="Shoki/shpata" to="Camera2D" method="_on_shpata_dealing_dmg"]

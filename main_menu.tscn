@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c0cfmky86bbqi" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="2_7vrkn"]
+[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="2_fu7sn"]
 
 [node name="MainMenu" type="Node2D" unique_id=302179622]
 script = ExtResource("1_06t4h")
+
+[node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("2_fu7sn")]
 
 [node name="ButtonManager" type="Control" parent="." unique_id=877696275]
 layout_mode = 3
