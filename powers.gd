@@ -14,9 +14,9 @@ signal dealing_dmg
 var dash_speed = 300
 var dash_speed_boss = 1000
 
-var has_slowmo = true
-var has_dash = true
-var has_shield = true
+var has_slowmo = false
+var has_dash = false
+var has_shield = false
 var has_sword = false
 
 var attacking = false
@@ -52,6 +52,7 @@ func slowmo() -> void:
 func shield() -> void:
 	has_shield = false
 	shielding = true
+	shoki.get_node("Shield").visible = true
 	shield_duration.start()
 	shield_cooldown.start()
 	
@@ -59,7 +60,12 @@ func dash() -> void:
 	has_dash = false
 	
 	if get_tree().current_scene.name == "boss":
-		shoki.velocity = shoki.velocity.normalized() * dash_speed_boss
+		var direction := Vector2.ZERO
+		if GlobalScript.playerCanMove:
+			direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		if direction == Vector2.ZERO:
+			direction = shoki.velocity
+		shoki.velocity = direction.normalized() * dash_speed_boss
 	else:
 		shoki.speed += dash_speed
 		dash_duration.start()
@@ -79,8 +85,10 @@ func attack() -> void:
 	#animacioni
 	shpata.rotation = 0
 	trail.start()
+	shpata.start_swing()
 	tween.tween_property(shpata, "rotation", deg_to_rad(-180), 0.1).from(deg_to_rad(0))
 	tween.tween_callback(trail.stop)
+	tween.tween_callback(shpata.stop_swing)
 	tween.tween_callback(toggle_attack)
 	tween.tween_property(shpata, "rotation", deg_to_rad(-90), 0.07)
 	
@@ -94,6 +102,7 @@ func _on_dash_duration_timeout() -> void:
 	shoki.speed -= dash_speed
 
 func _on_shield_duration_timeout() -> void:
+	shoki.get_node("Shield").visible = false
 	shielding = false
 
 func _on_dash_cooldown_timeout() -> void:
