@@ -84,6 +84,10 @@ size = Vector2(7.3880615, 702)
 
 [node name="boss" type="Node2D" unique_id=1745682574]
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=831545724]
+position = Vector2(578, 323)
+script = ExtResource("12_h3lj5")
+
 [node name="PONG1" type="StaticBody2D" parent="." unique_id=1050966989 groups=["paddles"]]
 position = Vector2(576, 49)
 rotation = 1.5707964
@@ -191,18 +195,14 @@ scale = Vector2(8.04, 1)
 shape = SubResource("RectangleShape2D_ef0k6")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Toka" unique_id=1100881587]
-position = Vector2(-17.799988, 321.5)
+position = Vector2(-40, 324)
 scale = Vector2(8.04, 1)
 shape = SubResource("RectangleShape2D_ry61v")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Toka" unique_id=1203263222]
-position = Vector2(1186, 326)
+position = Vector2(1203, 329)
 scale = Vector2(8.04, 1)
 shape = SubResource("RectangleShape2D_kles1")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=831545724]
-position = Vector2(578, 323)
-script = ExtResource("12_h3lj5")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
 offset_left = -94.0

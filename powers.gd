@@ -59,7 +59,12 @@ func dash() -> void:
 	has_dash = false
 	
 	if get_tree().current_scene.name == "boss":
-		shoki.velocity = shoki.velocity.normalized() * dash_speed_boss
+		var direction := Vector2.ZERO
+		if GlobalScript.playerCanMove:
+			direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		if direction == Vector2.ZERO:
+			direction = shoki.velocity
+		shoki.velocity = direction.normalized() * dash_speed_boss
 	else:
 		shoki.speed += dash_speed
 		dash_duration.start()
