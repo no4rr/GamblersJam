@@ -4,6 +4,8 @@ signal player_hit
 
 const BULLET := preload("res://pattern_bullet.gd")
 
+static var boss_kills := 0
+static var went_to_boss := false
 static var play_time := 0.0
 static var last_counted_frame := -1
 
@@ -13,9 +15,8 @@ static var last_counted_frame := -1
 @export var finish_pattern_when_faced := true
 @export var start_speed := 110.0
 @export var full_speed := 220.0
-@export var minutes_to_full := 10.0
-@export var learning_minutes := 3.0
-@export var all_attacks_by_minute := 9.0
+@export var kills_to_full := 4
+@export var minutes_to_full_speed := 10.0
 @export var start_density := 0.35
 @export var bullet_color := Color(1, 1, 0.5)
 @export var kill_on_hit := false
@@ -33,12 +34,24 @@ static var last_counted_frame := -1
 @onready var paddle = get_parent()
 @onready var shoki: CharacterBody2D = paddle.get_node("../Shoki")
 
-var patterns := ["ring", "aimed_fan", "flower", "spiral", "random_burst"]
+var patterns := ["ring", "spiral", "aimed_fan", "flower", "random_burst"]
 var new_attacks := ["split_bombs", "stop_and_aim", "accel_lines", "wave_wall", "twin_spirals", "sniper", "rotating_cross"]
 var pattern_index := 0
 var attack_count := 0
 var attacking := false
 var run_id := 0
+
+
+func _ready() -> void:
+	if went_to_boss:
+		boss_kills += 1
+		went_to_boss = false
+
+
+func _exit_tree() -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam and "transitioning" in cam and cam.transitioning:
+		went_to_boss = true
 
 
 func _physics_process(delta: float) -> void:
@@ -87,25 +100,15 @@ func stream_wait(seconds: float) -> void:
 
 
 func level() -> float:
-	var timer := get_tree().current_scene.get_node_or_null("Shpata timer") as Timer
-	if timer and timer.wait_time > 0.0:
-		return clampf(1.0 - timer.time_left / timer.wait_time, 0.0, 1.0)
-	return clampf(play_time / maxf(minutes_to_full * 60.0, 1.0), 0.0, 1.0)
-
-
-func elapsed_minutes() -> float:
-	var timer := get_tree().current_scene.get_node_or_null("Shpata timer") as Timer
-	if timer and timer.wait_time > 0.0:
-		return (timer.wait_time - timer.time_left) / 60.0
-	return play_time / 60.0
+	return clampf(float(boss_kills) / max(kills_to_full, 1), 0.0, 1.0)
 
 
 func spd() -> float:
-	return lerpf(start_speed, full_speed, smoothstep(0.0, 1.0, level()))
+	return lerpf(start_speed, full_speed, clampf(play_time / maxf(minutes_to_full_speed * 60.0, 1.0), 0.0, 1.0))
 
 
 func density() -> float:
-	return lerpf(start_density, 1.0, smoothstep(0.0, 1.0, level()))
+	return lerpf(start_density, 1.0, level())
 
 
 func amount(n: int, minimum := 1) -> int:
@@ -113,14 +116,7 @@ func amount(n: int, minimum := 1) -> int:
 
 
 func unlocked_attacks() -> Array:
-	var m := elapsed_minutes()
-	var learn := maxf(learning_minutes, 0.01)
-	var base: int = clampi(2 + floori(m / (learn / 4.0)), 2, patterns.size())
-	var extra := 0
-	if m >= learn:
-		var step := maxf(all_attacks_by_minute - learn, 0.01) / new_attacks.size()
-		extra = clampi(1 + floori((m - learn) / step), 0, new_attacks.size())
-	return patterns.slice(0, base) + new_attacks.slice(0, extra)
+	return patterns + new_attacks.slice(0, ceili(level() * new_attacks.size()))
 
 
 func walls_on_screen() -> bool:
