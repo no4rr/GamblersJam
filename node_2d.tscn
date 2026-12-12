@@ -111,6 +111,99 @@ fill_to = Vector2(0.5, 0)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="GDScript" id="GDScript_1rmka"]
+script/source = "
+extends Node2D
+
+signal died
+
+const BULLET := preload(\"res://pattern_bullet.gd\")
+const PATTERNS := preload(\"res://paddle_patterns.gd\")
+
+@export var enabled := true
+@export var hit_radius := 0.0
+@export var restart_delay := 0.8
+@export var reset_run_on_death := true
+@export_file(\"*.tscn\") var scene_after_death := \"\"
+@export var death_shake := 15.0
+@export var shake_fade := 30.0
+
+@onready var player: Node2D = get_parent()
+
+var is_dead := false
+var shake := 0.0
+var cam: Camera2D
+
+
+func _ready() -> void:
+	GlobalScript.dead = false
+	if hit_radius <= 0.0:
+		hit_radius = player_radius()
+
+
+func _process(delta: float) -> void:
+	if shake <= 0.0 or not is_instance_valid(cam):
+		return
+	cam.offset = Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
+	shake = move_toward(shake, 0.0, shake_fade * delta)
+	if shake <= 0.0:
+		cam.offset = Vector2.ZERO
+
+
+func start_shake() -> void:
+	cam = get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	if \"shake\" in cam:
+		cam.shake = death_shake
+	else:
+		shake = death_shake
+
+
+func _physics_process(_delta: float) -> void:
+	if not enabled or is_dead:
+		return
+	var powers = player.get_node_or_null(\"powers\")
+	if powers and powers.shielding:
+		return
+	for b in get_tree().current_scene.get_children():
+		if b.get_script() == BULLET and b.global_position.distance_to(player.global_position) < b.radius + hit_radius:
+			die()
+			return
+
+
+func bullet_hit() -> void:
+	if enabled and not is_dead:
+		die()
+
+
+func die() -> void:
+	is_dead = true
+	GlobalScript.dead = true
+	died.emit()
+	start_shake()
+	player.set_physics_process(false)
+	player.visible = false
+	if reset_run_on_death:
+		PATTERNS.play_time = 0.0
+	await get_tree().create_timer(restart_delay).timeout
+	if not is_inside_tree():
+		return
+	if scene_after_death == \"\":
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file(scene_after_death)
+
+
+func player_radius() -> float:
+	var col := player.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+	if col:
+		var circle := col.shape as CircleShape2D
+		if circle:
+			return circle.radius * absf(col.global_scale.y)
+	return 10.0
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(46, 129.25)
 
@@ -207,6 +300,9 @@ z_index = 1
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("16_7vxoj")
 script = ExtResource("7_nr8wp")
+
+[node name="die" type="Node2D" parent="Shoki" unique_id=518487239]
+script = SubResource("GDScript_1rmka")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
@@ -312,6 +408,75 @@ offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
+
+[node name="game_ui" type="Control" parent="." unique_id=854534589]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -119.0
+offset_right = -79.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
+layout_mode = 0
+offset_left = -294.0
+offset_top = -306.0
+offset_right = -170.0
+offset_bottom = -283.0
+text = "Time till shpata:"
+
+[node name="shpata_timer" type="Label" parent="game_ui" unique_id=1400121655]
+layout_mode = 0
+offset_left = -148.0
+offset_top = -303.0
+offset_right = -108.0
+offset_bottom = -280.0
+
+[node name="Label2" type="Label" parent="game_ui" unique_id=1719067755]
+layout_mode = 0
+offset_left = -71.0
+offset_top = -302.0
+offset_right = 46.0
+offset_bottom = -279.0
+text = "dash cooldown"
+
+[node name="Label3" type="Label" parent="game_ui" unique_id=1289835531]
+layout_mode = 0
+offset_left = 157.0
+offset_top = -305.0
+offset_right = 297.0
+offset_bottom = -256.0
+text = "slowmo cooldown
+"
+
+[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=599033889]
+layout_mode = 0
+offset_left = 68.0
+offset_top = -298.0
+offset_right = 108.0
+offset_bottom = -275.0
+
+[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=1882472820]
+layout_mode = 0
+offset_left = 320.0
+offset_top = -304.0
+offset_right = 360.0
+offset_bottom = -281.0
+
+[node name="Label4" type="Label" parent="game_ui" unique_id=1893095540]
+layout_mode = 0
+offset_left = 404.0
+offset_top = -304.0
+offset_right = 530.0
+offset_bottom = -281.0
+text = "shield cooldown"
+
+[node name="shield cooldown" type="Label" parent="game_ui" unique_id=269446258]
+layout_mode = 0
+offset_left = 549.0
+offset_top = -300.0
+offset_right = 589.0
+offset_bottom = -277.0
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
 wait_time = 600.0
