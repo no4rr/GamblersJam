@@ -138,7 +138,7 @@ func _on_pong_2_shot() -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
-size = Vector2(27, 129.25)
+size = Vector2(46, 129.25)
 
 [sub_resource type="Gradient" id="Gradient_nr8wp"]
 offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
@@ -234,7 +234,7 @@ script = ExtResource("3_epypp")
 script = SubResource("GDScript_3jmvb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
-position = Vector2(-3.5, 0.625)
+position = Vector2(-16, 1)
 shape = SubResource("RectangleShape2D_3jmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=1810262977]
@@ -268,7 +268,7 @@ script = ExtResource("3_epypp")
 shoot_dir = 3.142
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
-position = Vector2(-3.5, 0)
+position = Vector2(6, 0)
 shape = SubResource("RectangleShape2D_3jmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG2" unique_id=2057530672]

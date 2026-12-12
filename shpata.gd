@@ -10,12 +10,16 @@ signal dealing_dmg
 var touching
 
 func _ready() -> void:
+	scale = Vector2(1,1)
+	
 	if get_tree().current_scene.name != "boss":
 		start_boss.connect(get_viewport().get_camera_2d()._on_start_boss, CONNECT_DEFERRED)
-	
+		scale = Vector2(1.5,1.5)
+		
 	shoki = get_parent()
 	paddle = get_tree().current_scene.find_child("PONG1", true, false)
 	powers = get_parent().get_node("powers")
+	
 	
 func _process(delta: float) -> void:
 	if powers.attacking and touching:

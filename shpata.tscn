@@ -21,6 +21,7 @@ scale = Vector2(0.85, 0.85)
 script = ExtResource("1_wdt2v")
 
 [node name="Sword" type="Sprite2D" parent="." unique_id=1265869526]
+z_index = 10
 position = Vector2(-0.9999991, -19)
 scale = Vector2(0.4227916, 0.4227916)
 texture = ExtResource("3_wdt2v")
