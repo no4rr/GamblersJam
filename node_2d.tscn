@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="7_nr8wp"]
 [ext_resource type="Script" uid="uid://cvhsgqbgltpfi" path="res://paddle_patterns.gd" id="9_x0ka3"]
-[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
@@ -112,6 +111,99 @@ fill_to = Vector2(0.5, 0)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="GDScript" id="GDScript_1rmka"]
+script/source = "
+extends Node2D
+
+signal died
+
+const BULLET := preload(\"res://pattern_bullet.gd\")
+const PATTERNS := preload(\"res://paddle_patterns.gd\")
+
+@export var enabled := true
+@export var hit_radius := 0.0
+@export var restart_delay := 0.8
+@export var reset_run_on_death := true
+@export_file(\"*.tscn\") var scene_after_death := \"\"
+@export var death_shake := 15.0
+@export var shake_fade := 30.0
+
+@onready var player: Node2D = get_parent()
+
+var is_dead := false
+var shake := 0.0
+var cam: Camera2D
+
+
+func _ready() -> void:
+	GlobalScript.dead = false
+	if hit_radius <= 0.0:
+		hit_radius = player_radius()
+
+
+func _process(delta: float) -> void:
+	if shake <= 0.0 or not is_instance_valid(cam):
+		return
+	cam.offset = Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
+	shake = move_toward(shake, 0.0, shake_fade * delta)
+	if shake <= 0.0:
+		cam.offset = Vector2.ZERO
+
+
+func start_shake() -> void:
+	cam = get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	if \"shake\" in cam:
+		cam.shake = death_shake
+	else:
+		shake = death_shake
+
+
+func _physics_process(_delta: float) -> void:
+	if not enabled or is_dead:
+		return
+	var powers = player.get_node_or_null(\"powers\")
+	if powers and powers.shielding:
+		return
+	for b in get_tree().current_scene.get_children():
+		if b.get_script() == BULLET and b.global_position.distance_to(player.global_position) < b.radius + hit_radius:
+			die()
+			return
+
+
+func bullet_hit() -> void:
+	if enabled and not is_dead:
+		die()
+
+
+func die() -> void:
+	is_dead = true
+	GlobalScript.dead = true
+	died.emit()
+	start_shake()
+	player.set_physics_process(false)
+	player.visible = false
+	if reset_run_on_death:
+		PATTERNS.play_time = 0.0
+	await get_tree().create_timer(restart_delay).timeout
+	if not is_inside_tree():
+		return
+	if scene_after_death == \"\":
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file(scene_after_death)
+
+
+func player_radius() -> float:
+	var col := player.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+	if col:
+		var circle := col.shape as CircleShape2D
+		if circle:
+			return circle.radius * absf(col.global_scale.y)
+	return 10.0
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(46, 129.25)
 
@@ -208,6 +300,9 @@ z_index = 1
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("16_7vxoj")
 script = ExtResource("7_nr8wp")
+
+[node name="die" type="Node2D" parent="Shoki" unique_id=518487239]
+script = SubResource("GDScript_1rmka")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
@@ -320,7 +415,6 @@ anchors_preset = 0
 offset_left = -119.0
 offset_right = -79.0
 offset_bottom = 40.0
-script = ExtResource("11_hqns4")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
