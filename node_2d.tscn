@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_q6r6c"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://cvhsgqbgltpfi" path="res://paddle_patterns.gd" id="9_x0ka3"]
 [ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 
@@ -106,34 +107,6 @@ fill_to = Vector2(0.5, 0)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="GDScript" id="GDScript_3jmvb"]
-script/source = "extends Timer
-
-
-@onready var shootTime: Timer = $\".\"
-
-func _ready():
-	shootTime.one_shot = true
-	shootTime.timeout.connect(_on_timer_timeout)
-	start_random_timer()
-
-func start_random_timer():
-	shootTime.start(randf_range(2.0, 5.0))  #mujna me ndrru qit time se jon kinda spread apart rn
-
-func _on_timer_timeout():
-	GlobalScript.canShoot = true      
-	start_random_timer()  
-
-
-func _on_pong_1_shot() -> void:
-	start_random_timer()
-	GlobalScript.canShoot = false
-
-func _on_pong_2_shot() -> void:
-	start_random_timer()
-	GlobalScript.canShoot = false
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
 
@@ -153,10 +126,10 @@ size = Vector2(143.40796, 12)
 [node name="Node2D" type="Node2D" unique_id=977857486]
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
-offset_left = -576.0
-offset_top = -326.00003
-offset_right = -536.0
-offset_bottom = -286.00003
+offset_left = -577.0
+offset_top = -361.0
+offset_right = -537.0
+offset_bottom = -321.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
@@ -204,7 +177,7 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
-[node name="sword_duration" type="Timer" parent="Shoki/powers"]
+[node name="sword_duration" type="Timer" parent="Shoki/powers" unique_id=544481119]
 wait_time = 0.3
 one_shot = true
 
@@ -221,7 +194,6 @@ position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
 
 [node name="shootTime" type="Timer" parent="PONG1" unique_id=1570268790]
-script = SubResource("GDScript_3jmvb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
 position = Vector2(-3.5, 0.625)
@@ -229,15 +201,16 @@ shape = SubResource("RectangleShape2D_3jmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=1810262977]
 offset_left = -18.0
-offset_top = -65.0
+offset_top = -64.0
 offset_right = 11.0
-offset_bottom = 67.0
+offset_bottom = 66.0
 texture = ExtResource("2_0e48y")
 region_rect = Rect2(0, 0, 48, 192)
 patch_margin_left = 14
 patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
+metadata/_edit_use_anchors_ = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="PONG1/NinePatchRect" unique_id=238683521]
 z_index = -1
@@ -249,8 +222,8 @@ gravity = Vector2(0, 0)
 color = Color(1, 1, 1, 0.21568628)
 script = ExtResource("5_q6r6c")
 
-[node name="Gjujtesi" type="Node2D" parent="PONG1" unique_id=1713691972]
-position = Vector2(555, 6)
+[node name="gjujefortobondi" type="Node2D" parent="PONG1" unique_id=1159226200]
+script = ExtResource("9_x0ka3")
 
 [node name="PONG2" type="Area2D" parent="." unique_id=406531079 groups=["paddles"]]
 position = Vector2(560, -10)
@@ -272,6 +245,7 @@ patch_margin_left = 14
 patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
+metadata/_edit_use_anchors_ = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="PONG2/NinePatchRect" unique_id=406971618]
 z_index = -1
@@ -284,7 +258,9 @@ color = Color(1, 1, 1, 0.21568628)
 script = ExtResource("5_q6r6c")
 
 [node name="shootTime" type="Timer" parent="PONG2" unique_id=1242738930]
-script = SubResource("GDScript_3jmvb")
+
+[node name="gjujefortoobondi" type="Node2D" parent="PONG2" unique_id=344267660]
+script = ExtResource("9_x0ka3")
 
 [node name="Tavani" type="Area2D" parent="." unique_id=452504298]
 position = Vector2(41, -321)
@@ -325,6 +301,7 @@ offset_left = -119.0
 offset_right = -79.0
 offset_bottom = 40.0
 script = ExtResource("11_hqns4")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
 layout_mode = 0
@@ -374,10 +351,10 @@ offset_bottom = -281.0
 
 [node name="Label4" type="Label" parent="game_ui" unique_id=1893095540]
 layout_mode = 0
-offset_left = 405.0
-offset_top = -296.0
-offset_right = 445.0
-offset_bottom = -273.0
+offset_left = 404.0
+offset_top = -304.0
+offset_right = 530.0
+offset_bottom = -281.0
 text = "shield cooldown"
 
 [node name="shield cooldown" type="Label" parent="game_ui" unique_id=269446258]
@@ -397,8 +374,8 @@ script = ExtResource("12_nr8wp")
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
-[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/sword_duration" to="Shoki/powers" method="_on_sword_duration_timeout"]
+[connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]
 [connection signal="body_entered" from="PONG1" to="Shoki" method="_on_pong_1_body_entered"]
 [connection signal="facing" from="PONG1" to="Shoki" method="_on_pong_1_facing"]
