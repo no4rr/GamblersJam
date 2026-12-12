@@ -17,7 +17,7 @@
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
-var SPEED = 400.0
+var speed = 400.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
@@ -28,17 +28,17 @@ var last_direction:float
 # a perdorim typing quirks me dit kush po fol xD 
 #PO :3
 func _physics_process(delta: float) -> void:
-	velocity.x = direction.x * SPEED
+	velocity.x = direction.x * speed
 	if GlobalScript.playerCanMove == true:
 		var direction_y := Input.get_axis(\"ui_up\", \"ui_down\")
 		if direction_y:
-			velocity.y = direction_y * SPEED
+			velocity.y = direction_y * speed
 		else:
-			velocity.y = move_toward(velocity.y, 0, SPEED)
+			velocity.y = move_toward(velocity.y, 0, speed)
 	print(GlobalScript.dead)
 
 	move_and_slide() #idk what this does 
-	SPEED += (delta * delta * delta) * (10000/2)
+	speed += (delta * delta * delta) * (10000/2)
 
 
 func _ready():
@@ -91,6 +91,24 @@ func _on_bullet_hit_area_entered(area: Area2D) -> void:
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
 radius = 10.049875
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0hol4"]
+
+[sub_resource type="Gradient" id="Gradient_0hol4"]
+offsets = PackedFloat32Array(0, 0.9939759)
+colors = PackedColorArray(1, 1, 1, 0.23529412, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q6r6c"]
+gradient = SubResource("Gradient_0hol4")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Curve" id="Curve_q6r6c"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="GDScript" id="GDScript_3jmvb"]
 script/source = "extends Timer
 
@@ -118,23 +136,6 @@ func _on_pong_2_shot() -> void:
 	start_random_timer()
 	GlobalScript.canShoot = false
 "
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0hol4"]
-
-[sub_resource type="Gradient" id="Gradient_0hol4"]
-offsets = PackedFloat32Array(0, 0.9939759)
-colors = PackedColorArray(1, 1, 1, 0.23529412, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_q6r6c"]
-gradient = SubResource("Gradient_0hol4")
-width = 16
-height = 16
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="Curve" id="Curve_q6r6c"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(27, 129.25)
@@ -255,8 +256,6 @@ patch_margin_top = 29
 patch_margin_right = 15
 patch_margin_bottom = 25
 
-[node name="shootTime" type="Timer" parent="PONG2" unique_id=1242738930]
-script = SubResource("GDScript_3jmvb")
 [node name="CPUParticles2D" type="CPUParticles2D" parent="PONG2/NinePatchRect" unique_id=406971618]
 z_index = -1
 position = Vector2(15, 66)
@@ -266,6 +265,9 @@ lifetime = 0.1
 gravity = Vector2(0, 0)
 color = Color(1, 1, 1, 0.21568628)
 script = ExtResource("5_q6r6c")
+
+[node name="shootTime" type="Timer" parent="PONG2" unique_id=1242738930]
+script = SubResource("GDScript_3jmvb")
 
 [node name="Tavani" type="Area2D" parent="." unique_id=452504298]
 position = Vector2(41, -321)
@@ -299,14 +301,14 @@ offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
 
-[node name="Control" type="Control" parent="." unique_id=854534589]
+[node name="game_ui" type="Control" parent="." unique_id=854534589]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("11_hqns4")
 
-[node name="Label" type="Label" parent="Control" unique_id=1068497990]
+[node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
 layout_mode = 0
 offset_left = -294.0
 offset_top = -306.0
@@ -314,14 +316,14 @@ offset_right = -170.0
 offset_bottom = -283.0
 text = "Time till shpata:"
 
-[node name="shpata_timer" type="Label" parent="Control" unique_id=1400121655]
+[node name="shpata_timer" type="Label" parent="game_ui" unique_id=1400121655]
 layout_mode = 0
 offset_left = -148.0
 offset_top = -303.0
 offset_right = -108.0
 offset_bottom = -280.0
 
-[node name="Label2" type="Label" parent="Control" unique_id=1719067755]
+[node name="Label2" type="Label" parent="game_ui" unique_id=1719067755]
 layout_mode = 0
 offset_left = -71.0
 offset_top = -302.0
@@ -329,7 +331,7 @@ offset_right = 46.0
 offset_bottom = -279.0
 text = "dash cooldown"
 
-[node name="Label3" type="Label" parent="Control" unique_id=1289835531]
+[node name="Label3" type="Label" parent="game_ui" unique_id=1289835531]
 layout_mode = 0
 offset_left = 157.0
 offset_top = -305.0
@@ -338,14 +340,14 @@ offset_bottom = -256.0
 text = "slowmo cooldown
 "
 
-[node name="dash_cooldown" type="Label" parent="Control" unique_id=599033889]
+[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=599033889]
 layout_mode = 0
 offset_left = 68.0
 offset_top = -298.0
 offset_right = 108.0
 offset_bottom = -275.0
 
-[node name="slowmo_cooldown" type="Label" parent="Control" unique_id=1882472820]
+[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=1882472820]
 layout_mode = 0
 offset_left = 320.0
 offset_top = -304.0

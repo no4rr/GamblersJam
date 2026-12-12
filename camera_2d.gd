@@ -2,7 +2,7 @@ extends Camera2D
 
 const BOSS_SCENE := "res://boss.tscn"
 const BOSS_PADDLE_POS := Vector2(576, 49)
-const BOSS_PADDLE_SCALE := 2.0
+const BOSS_PADDLE_SCALE := 1.8
 const DURATION := 0.8
 
 const FREEZE := 0.5

@@ -2,12 +2,27 @@ extends Area2D
 
 signal start_boss(paddle: Area2D)
 
+var shoki
+var paddle
+var powers
+signal dealing_dmg
+
 func _ready() -> void:
-	start_boss.connect(get_viewport().get_camera_2d()._on_start_boss, CONNECT_DEFERRED)
-
-
-func _on_area_entered(area: Area2D) -> void:
-	var powers = get_parent().get_node("powers")
+	if get_tree().current_scene.name != "boss":
+		start_boss.connect(get_viewport().get_camera_2d()._on_start_boss, CONNECT_DEFERRED)
 	
+	shoki = get_parent()
+	paddle = get_tree().current_scene.find_child("PONG1", true, false)
+	powers = get_parent().get_node("powers")
+	
+func _on_area_entered(area: Area2D) -> void:
 	if powers.attacking and area.is_in_group("paddles"):
+		print("hi")
 		start_boss.emit(area)
+
+func _on_body_entered(body: Node2D) -> void:
+	if powers.attacking and body.is_in_group("paddles"):
+		print("deal dmg")
+		paddle.health = paddle.health - 10
+		shoki.velocity.y = shoki.velocity.y + 750
+		dealing_dmg.emit()
