@@ -91,7 +91,7 @@ func _on_bullet_hit_area_entered(area: Area2D) -> void:
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3jmvb"]
-radius = 10.049875
+radius = 8.246211
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0hol4"]
 
@@ -119,6 +119,7 @@ signal died
 
 const BULLET := preload(\"res://pattern_bullet.gd\")
 const PATTERNS := preload(\"res://paddle_patterns.gd\")
+@onready var powers: Node2D = $\"../powers\"
 
 @export var enabled := true
 @export var hit_radius := 0.0
@@ -136,9 +137,10 @@ var cam: Camera2D
 
 
 func _ready() -> void:
-	GlobalScript.dead = false
-	if hit_radius <= 0.0:
-		hit_radius = player_radius()
+	pass
+	#GlobalScript.dead = false
+	#if hit_radius <= 0.0:
+		#hit_radius = player_radius()
 
 
 func _process(delta: float) -> void:
@@ -165,6 +167,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	var powers = player.get_node_or_null(\"powers\")
 	if powers and powers.shielding:
+		return
+	if powers and powers.dashing:
 		return
 	for b in get_tree().current_scene.get_children():
 		if b.get_script() == BULLET and b.global_position.distance_to(player.global_position) < b.radius + hit_radius:
@@ -241,14 +245,15 @@ modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)
 script = ExtResource("1_0h7mo")
 
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1965029378]
-position = Vector2(-528, 5)
+position = Vector2(-524, 0)
 script = SubResource("GDScript_0e48y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Shoki" unique_id=995685196]
+scale = Vector2(0.6615659, 0.67999935)
 shape = SubResource("CircleShape2D_3jmvb")
 
 [node name="Sprite2D" type="Sprite2D" parent="Shoki/CollisionShape2D" unique_id=272038553]
-scale = Vector2(0.22135413, 0.21874999)
+scale = Vector2(0.3345912, 0.32169142)
 texture = ExtResource("3_nr8wp")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Shoki" unique_id=150620150]
@@ -408,75 +413,6 @@ offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
-
-[node name="game_ui" type="Control" parent="." unique_id=854534589]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -119.0
-offset_right = -79.0
-offset_bottom = 40.0
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
-layout_mode = 0
-offset_left = -294.0
-offset_top = -306.0
-offset_right = -170.0
-offset_bottom = -283.0
-text = "Time till shpata:"
-
-[node name="shpata_timer" type="Label" parent="game_ui" unique_id=1400121655]
-layout_mode = 0
-offset_left = -148.0
-offset_top = -303.0
-offset_right = -108.0
-offset_bottom = -280.0
-
-[node name="Label2" type="Label" parent="game_ui" unique_id=1719067755]
-layout_mode = 0
-offset_left = -71.0
-offset_top = -302.0
-offset_right = 46.0
-offset_bottom = -279.0
-text = "dash cooldown"
-
-[node name="Label3" type="Label" parent="game_ui" unique_id=1289835531]
-layout_mode = 0
-offset_left = 157.0
-offset_top = -305.0
-offset_right = 297.0
-offset_bottom = -256.0
-text = "slowmo cooldown
-"
-
-[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=599033889]
-layout_mode = 0
-offset_left = 68.0
-offset_top = -298.0
-offset_right = 108.0
-offset_bottom = -275.0
-
-[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=1882472820]
-layout_mode = 0
-offset_left = 320.0
-offset_top = -304.0
-offset_right = 360.0
-offset_bottom = -281.0
-
-[node name="Label4" type="Label" parent="game_ui" unique_id=1893095540]
-layout_mode = 0
-offset_left = 404.0
-offset_top = -304.0
-offset_right = 530.0
-offset_bottom = -281.0
-text = "shield cooldown"
-
-[node name="shield cooldown" type="Label" parent="game_ui" unique_id=269446258]
-layout_mode = 0
-offset_left = 549.0
-offset_top = -300.0
-offset_right = 589.0
-offset_bottom = -277.0
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
 wait_time = 600.0

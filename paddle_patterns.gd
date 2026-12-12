@@ -12,7 +12,7 @@ static var last_counted_frame := -1
 @export var pause_between_patterns := 0.4
 @export var finish_pattern_when_faced := true
 @export var start_speed := 110.0
-@export var full_speed := 220.0
+@export var full_speed := 110.0
 @export var levels_to_full := 4
 @export var minutes_to_full_speed := 10.0
 @export var start_density := 0.35
@@ -46,8 +46,6 @@ func level_up() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	
-	print (current_level)
 	
 	if Engine.get_physics_frames() != last_counted_frame:
 		last_counted_frame = Engine.get_physics_frames()

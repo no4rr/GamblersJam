@@ -8,8 +8,8 @@ var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=540, SECOND=480, THIRD=420, LAST = 1}
-enum LevelTimes {LEVEL1 = 590, LEVEL2 = 580, LEVEL3 = 570, LEVEL4 = 560}
+enum SpawnTimes {FIRST=599, SECOND=598, THIRD=597, LAST = 1}
+enum LevelTimes {LEVEL1 = 500, LEVEL2 = 400, LEVEL3 = 300, LEVEL4 = 200}
 
 
 func _process(_delta: float) -> void:

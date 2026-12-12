@@ -11,7 +11,7 @@ extends Node2D
 
 signal dealing_dmg
 
-var dash_speed = 300
+var dash_speed = 400
 var dash_speed_boss = 1000
 
 var has_slowmo = false
@@ -21,6 +21,7 @@ var has_sword = false
 
 var attacking = false
 var shielding = false
+var dashing = false
 
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func shield() -> void:
 	
 func dash() -> void:
 	has_dash = false
+	dashing = true
 	
 	if get_tree().current_scene.name == "boss":
 		var direction := Vector2.ZERO
@@ -99,6 +101,7 @@ func _on_slowmo_duration_timeout() -> void:
 	Engine.time_scale = 1
 
 func _on_dash_duration_timeout() -> void:
+	dashing = false
 	shoki.speed -= dash_speed
 
 func _on_shield_duration_timeout() -> void:
@@ -107,6 +110,7 @@ func _on_shield_duration_timeout() -> void:
 
 func _on_dash_cooldown_timeout() -> void:
 	has_dash = true
+	
 
 func _on_slowmo_cooldown_timeout() -> void:
 	has_slowmo = true
