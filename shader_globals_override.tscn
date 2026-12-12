@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dw5chbb8o8yqy"]
+
+[ext_resource type="Shader" uid="uid://bmqlpyfp6457s" path="res://shader_globals_override.gdshader" id="1_tr1hc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x2x7j"]
+shader = ExtResource("1_tr1hc")
+shader_parameter/scanline_color = Color(0, 0, 0, 1)
+shader_parameter/flicker_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines_count = 30.0
+shader_parameter/scanlines_intensity = 0.05
+shader_parameter/flicker_speed = 30.0
+shader_parameter/flicker_intensity = 0.025
+shader_parameter/color_offset = 1.5
+shader_parameter/blur = 0.15
+
+[node name="ColorRect" type="ColorRect" unique_id=493111546]
+material = SubResource("ShaderMaterial_x2x7j")
+clip_contents = true
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.8, 16.279999)

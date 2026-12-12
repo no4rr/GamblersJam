@@ -1,6 +1,6 @@
 extends Node2D
 @onready var shoki: CharacterBody2D = $".."
-@onready var pong_1: StaticBody2D = $"../../PONG1"
+@onready var pong_1: Node2D = $"../../PONG1" 
 
 signal power_timer_start
 signal slowmo_cooldown_start

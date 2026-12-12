@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
 [ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="1_epypp"]
+[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="1_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
@@ -154,6 +155,12 @@ fill_from = Vector2(0.47863248, 0.6196581)
 size = Vector2(143.40796, 12)
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
+
+[node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
+offset_left = -576.0
+offset_top = -326.00003
+offset_right = -536.0
+offset_bottom = -286.00003
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)

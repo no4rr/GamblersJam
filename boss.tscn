@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
 [ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="9_ry61v"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
+[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="13_1s1j2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
 size = Vector2(27, 129.25)
@@ -247,6 +248,8 @@ offset_bottom = -279.0
 [node name="Camera2D" type="Camera2D" parent="." unique_id=831545724]
 position = Vector2(578, 323)
 script = ExtResource("12_h3lj5")
+
+[node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
 
 [connection signal="dash_cooldown_start" from="Shoki/powers" to="Shoki/powers/dash_cooldown" method="_on_powers_dash_cooldown_start"]
 [connection signal="power_timer_start" from="Shoki/powers" to="Shoki/powers/Powers_on" method="_on_powers_power_timer_start"]

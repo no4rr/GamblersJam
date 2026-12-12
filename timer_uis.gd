@@ -3,17 +3,20 @@ extends Control
 @onready var dash_cooldown: Timer = $"../Shoki/powers/dash_cooldown"
 @onready var slowmo_cooldown: Timer = $"../Shoki/powers/slowmo_cooldown"
 @onready var slowmo_cooldown_ui: Label = $slowmo_cooldown
-@onready var pong_1: StaticBody2D = $"../PONG1"
+@onready var pong_1: Node2D = $"../PONG1"
 @onready var hp: Label = $hp
+
 
 func _ready() -> void:
 	pass 
+	print (pong_1)
 
 func _process(_delta: float) -> void:
 	if not dash_cooldown.is_stopped():
 		dash_cooldown_ui.text = "%.2f" % dash_cooldown.time_left
 	if not slowmo_cooldown.is_stopped():
 		slowmo_cooldown_ui.text = "%.2f" % slowmo_cooldown.time_left
-
-	hp.text = str(pong_1.health)
+	if get_tree().current_scene.name == "boss":
+		hp.text = str(pong_1.health)
+	
 	
