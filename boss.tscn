@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c68tq5llqh54e"]
 
 [ext_resource type="Script" uid="uid://rbhcxuhpqx6g" path="res://Boss_pong.gd" id="1_ef0k6"]
-[ext_resource type="Texture2D" uid="uid://bkxqxv3e20sej" path="res://Texturat/TopiKaft2.png" id="2_kvofc"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_lnbgr"]
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_ef0k6"]
 [ext_resource type="Script" uid="uid://cnrnb34lkrm0x" path="res://boss_paddle_particles.gd" id="3_etj48"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="4_ry61v"]
+[ext_resource type="Texture2D" uid="uid://cvd75jm4hqmmj" path="res://Texturat/FinalBall.png" id="5_1s1j2"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="9_1s1j2"]
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="10_km2bi"]
@@ -137,7 +137,7 @@ shape = SubResource("CircleShape2D_km2bi")
 
 [node name="Sprite2D" type="Sprite2D" parent="Shoki/CollisionShape2D" unique_id=1226671879]
 scale = Vector2(0.22135413, 0.21874999)
-texture = ExtResource("2_kvofc")
+texture = ExtResource("5_1s1j2")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Shoki" unique_id=519627289]
 z_index = -4

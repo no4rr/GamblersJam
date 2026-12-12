@@ -36,10 +36,7 @@ func update(powers: Node, has_sword_equipped: bool) -> void:
 	var cooling := not is_ready and not timer.is_stopped()
 	var owned := is_ready or cooling or (ability == "sword" and has_sword_equipped)
 
-	if ability == "sword":
-		visible = owned
-
-	$Icon.modulate = Color.WHITE if owned else Color(0.3, 0.3, 0.3, 0.5)
+	visible = owned
 	$Sweep.visible = cooling
 	$Time.visible = cooling
 	if cooling:

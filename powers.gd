@@ -85,8 +85,10 @@ func attack() -> void:
 	#animacioni
 	shpata.rotation = 0
 	trail.start()
+	shpata.start_swing()
 	tween.tween_property(shpata, "rotation", deg_to_rad(-180), 0.1).from(deg_to_rad(0))
 	tween.tween_callback(trail.stop)
+	tween.tween_callback(shpata.stop_swing)
 	tween.tween_callback(toggle_attack)
 	tween.tween_property(shpata, "rotation", deg_to_rad(-90), 0.07)
 	

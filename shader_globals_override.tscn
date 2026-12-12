@@ -16,6 +16,7 @@ shader_parameter/blur = 0.15
 [node name="ColorRect" type="ColorRect" unique_id=493111546]
 material = SubResource("ShaderMaterial_x2x7j")
 clip_contents = true
+offset_top = 1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 41.0
 scale = Vector2(28.8, 16.279999)
