@@ -154,10 +154,10 @@ size = Vector2(143.40796, 12)
 [node name="Node2D" type="Node2D" unique_id=977857486]
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
-offset_left = -575.0
-offset_top = -320.0
-offset_right = -535.0
-offset_bottom = -280.0
+offset_left = -599.00006
+offset_top = -339.0
+offset_right = -557.00006
+offset_bottom = -297.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1711221099]
 modulate = Color(0.1295161, 0.5877082, 0.46885586, 1)

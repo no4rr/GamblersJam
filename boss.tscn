@@ -205,6 +205,11 @@ position = Vector2(578, 323)
 script = ExtResource("12_h3lj5")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
+offset_left = -94.0
+offset_top = -82.99999
+offset_right = -54.0
+offset_bottom = -42.999992
+scale = Vector2(35, 21.338)
 
 [node name="AbilityBar" parent="." unique_id=812033273 instance=ExtResource("20_bar")]
 
