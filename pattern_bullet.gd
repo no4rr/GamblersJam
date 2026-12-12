@@ -72,6 +72,7 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, radius, c)
 	draw_circle(Vector2.ZERO, radius * 0.5, Color.WHITE)
 
+	
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name != "Shoki":

@@ -4,8 +4,6 @@ signal player_hit
 
 const BULLET := preload("res://pattern_bullet.gd")
 
-static var boss_kills := 0
-static var went_to_boss := false
 static var play_time := 0.0
 static var last_counted_frame := -1
 
@@ -15,7 +13,7 @@ static var last_counted_frame := -1
 @export var finish_pattern_when_faced := true
 @export var start_speed := 110.0
 @export var full_speed := 220.0
-@export var kills_to_full := 4
+@export var levels_to_full := 4
 @export var minutes_to_full_speed := 10.0
 @export var start_density := 0.35
 @export var bullet_color := Color(1, 1, 0.5)
@@ -36,25 +34,21 @@ static var last_counted_frame := -1
 
 var patterns := ["ring", "spiral", "aimed_fan", "flower", "random_burst"]
 var new_attacks := ["split_bombs", "stop_and_aim", "accel_lines", "wave_wall", "twin_spirals", "sniper", "rotating_cross"]
+static var current_level := 0
 var pattern_index := 0
 var attack_count := 0
 var attacking := false
 var run_id := 0
 
 
-func _ready() -> void:
-	if went_to_boss:
-		boss_kills += 1
-		went_to_boss = false
-
-
-func _exit_tree() -> void:
-	var cam := get_viewport().get_camera_2d()
-	if cam and "transitioning" in cam and cam.transitioning:
-		went_to_boss = true
+func level_up() -> void:
+	current_level += 1
 
 
 func _physics_process(delta: float) -> void:
+	
+	print (current_level)
+	
 	if Engine.get_physics_frames() != last_counted_frame:
 		last_counted_frame = Engine.get_physics_frames()
 		play_time += delta
@@ -100,7 +94,7 @@ func stream_wait(seconds: float) -> void:
 
 
 func level() -> float:
-	return clampf(float(boss_kills) / max(kills_to_full, 1), 0.0, 1.0)
+	return clampf(float(current_level) / max(levels_to_full, 1), 0.0, 1.0)
 
 
 func spd() -> float:

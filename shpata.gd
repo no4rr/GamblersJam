@@ -42,8 +42,7 @@ func stop_swing() -> void:
 func _process(_delta: float) -> void:
 	if swinging:
 		sweep()
-
-# The swing is too fast for overlap signals, so test every pose between last frame and this one.
+		
 func sweep() -> void:
 	var turn := rotation - last_rotation
 	var distance := last_position.distance_to(global_position)

@@ -1,4 +1,5 @@
 extends Timer
+@onready var gjujefortobondi: Node2D = $"../PONG1/gjujefortobondi"
 
 var item = load("res://item.tscn")
 
@@ -7,7 +8,9 @@ var slowmo_emitted = false
 var shield_emitted = false
 var shpata_emitted = false
 
-enum SpawnTimes {FIRST=599, SECOND=595, THIRD=590, LAST = 585}
+enum SpawnTimes {FIRST=540, SECOND=480, THIRD=420, LAST = 1}
+enum LevelTimes {LEVEL1 = 590, LEVEL2 = 580, LEVEL3 = 570, LEVEL4 = 560}
+
 
 func _process(_delta: float) -> void:
 	if not dash_emitted and time_left <= SpawnTimes.FIRST:
@@ -25,6 +28,18 @@ func _process(_delta: float) -> void:
 	if not shpata_emitted and time_left <= SpawnTimes.LAST:
 		spawn_item("sword")
 		shpata_emitted = true
+		
+		
+	if time_left <= LevelTimes.LEVEL1 and gjujefortobondi.current_level <1 :
+		gjujefortobondi.current_level = 1
+	if time_left <= LevelTimes.LEVEL2 and gjujefortobondi.current_level <2 :
+		gjujefortobondi.current_level = 2
+	if time_left <= LevelTimes.LEVEL3 and gjujefortobondi.current_level <3 :
+		gjujefortobondi.current_level = 3
+	if time_left <= LevelTimes.LEVEL4 and gjujefortobondi.current_level <4 :
+		gjujefortobondi.current_level = 4
+	
+	
 		
 func spawn_item(type: String) -> void:
 	var instance = item.instantiate()
