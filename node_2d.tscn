@@ -9,7 +9,9 @@
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_q6r6c"]
 [ext_resource type="Script" uid="uid://bkf64qqe0ptu" path="res://paddle_1_particles_.gd" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
+[ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="7_nr8wp"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
+[ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
 [ext_resource type="PackedScene" path="res://countdown.tscn" id="21_count"]
 
@@ -217,6 +219,13 @@ one_shot = true
 wait_time = 3.0
 one_shot = true
 
+[node name="Shield" type="Sprite2D" parent="Shoki" unique_id=1294238039]
+visible = false
+z_index = 1
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("16_7vxoj")
+script = ExtResource("7_nr8wp")
+
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
 script = ExtResource("3_epypp")
@@ -328,6 +337,12 @@ script = ExtResource("12_nr8wp")
 [node name="AbilityBar" parent="." unique_id=802487183 instance=ExtResource("20_bar")]
 
 [node name="Countdown" parent="." unique_id=461112369 instance=ExtResource("21_count")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=216715328]
+offset_left = -607.0
+offset_top = -354.0
+offset_right = 617.0
+offset_bottom = 361.0
 
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]

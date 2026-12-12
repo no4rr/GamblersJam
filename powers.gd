@@ -52,6 +52,7 @@ func slowmo() -> void:
 func shield() -> void:
 	has_shield = false
 	shielding = true
+	shoki.get_node("Shield").visible = true
 	shield_duration.start()
 	shield_cooldown.start()
 	
@@ -99,6 +100,7 @@ func _on_dash_duration_timeout() -> void:
 	shoki.speed -= dash_speed
 
 func _on_shield_duration_timeout() -> void:
+	shoki.get_node("Shield").visible = false
 	shielding = false
 
 func _on_dash_cooldown_timeout() -> void:

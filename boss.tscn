@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://047wv8ewrer3" path="res://topi_trail.gd" id="3_ef0k6"]
 [ext_resource type="Script" uid="uid://cnrnb34lkrm0x" path="res://boss_paddle_particles.gd" id="3_etj48"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="4_ry61v"]
+[ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="9_1s1j2"]
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
+[ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="10_km2bi"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
 [ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="13_1s1j2"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
@@ -181,6 +183,13 @@ wait_time = 3.0
 one_shot = true
 
 [node name="shpata" parent="Shoki" unique_id=675845731 instance=ExtResource("9_kles1")]
+
+[node name="Shield" type="Sprite2D" parent="Shoki" unique_id=516260418]
+visible = false
+z_index = 1
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("9_1s1j2")
+script = ExtResource("10_km2bi")
 
 [node name="Toka" type="StaticBody2D" parent="." unique_id=2118850966]
 
