@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c20aaf06p0be6"]
 
 [ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
-[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="1_nr8wp"]
+[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="1_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="6_kdubu"]
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="7_nr8wp"]
 [ext_resource type="Script" uid="uid://cvhsgqbgltpfi" path="res://paddle_patterns.gd" id="9_x0ka3"]
-[ext_resource type="Script" uid="uid://bij0ild7iom36" path="res://timer_uis.gd" id="11_hqns4"]
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
@@ -21,7 +20,7 @@
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
-var speed = 400.0
+var speed = 200.0
 var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
@@ -313,76 +312,6 @@ offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
-
-[node name="game_ui" type="Control" parent="." unique_id=854534589]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -119.0
-offset_right = -79.0
-offset_bottom = 40.0
-script = ExtResource("11_hqns4")
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="game_ui" unique_id=1068497990]
-layout_mode = 0
-offset_left = -294.0
-offset_top = -306.0
-offset_right = -170.0
-offset_bottom = -283.0
-text = "Time till shpata:"
-
-[node name="shpata_timer" type="Label" parent="game_ui" unique_id=1400121655]
-layout_mode = 0
-offset_left = -148.0
-offset_top = -303.0
-offset_right = -108.0
-offset_bottom = -280.0
-
-[node name="Label2" type="Label" parent="game_ui" unique_id=1719067755]
-layout_mode = 0
-offset_left = -71.0
-offset_top = -302.0
-offset_right = 46.0
-offset_bottom = -279.0
-text = "dash cooldown"
-
-[node name="Label3" type="Label" parent="game_ui" unique_id=1289835531]
-layout_mode = 0
-offset_left = 157.0
-offset_top = -305.0
-offset_right = 297.0
-offset_bottom = -256.0
-text = "slowmo cooldown
-"
-
-[node name="dash_cooldown" type="Label" parent="game_ui" unique_id=599033889]
-layout_mode = 0
-offset_left = 68.0
-offset_top = -298.0
-offset_right = 108.0
-offset_bottom = -275.0
-
-[node name="slowmo_cooldown" type="Label" parent="game_ui" unique_id=1882472820]
-layout_mode = 0
-offset_left = 320.0
-offset_top = -304.0
-offset_right = 360.0
-offset_bottom = -281.0
-
-[node name="Label4" type="Label" parent="game_ui" unique_id=1893095540]
-layout_mode = 0
-offset_left = 404.0
-offset_top = -304.0
-offset_right = 530.0
-offset_bottom = -281.0
-text = "shield cooldown"
-
-[node name="shield cooldown" type="Label" parent="game_ui" unique_id=269446258]
-layout_mode = 0
-offset_left = 549.0
-offset_top = -300.0
-offset_right = 589.0
-offset_bottom = -277.0
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
 wait_time = 600.0

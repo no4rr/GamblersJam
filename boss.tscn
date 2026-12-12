@@ -10,9 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://by1c3uomu4jwt" path="res://shpata.tscn" id="9_kles1"]
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="10_km2bi"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
-[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="13_1s1j2"]
+[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="13_1s1j2"]
 [ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
-[ext_resource type="PackedScene" uid="uid://bvre38knp15qs" path="res://boss_health_bar.tscn" id="21_hp"]
+[ext_resource type="PackedScene" uid="uid://de17o6aag45vc" path="res://boss_health_bar.tscn" id="21_hp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
 size = Vector2(36.666668, 129.25)
@@ -171,7 +171,7 @@ wait_time = 0.3
 one_shot = true
 
 [node name="shield_duration" type="Timer" parent="Shoki/powers" unique_id=2024229147]
-wait_time = 0.3
+wait_time = 0.7
 one_shot = true
 
 [node name="dash_cooldown" type="Timer" parent="Shoki/powers" unique_id=805192373]
@@ -183,6 +183,8 @@ wait_time = 3.0
 one_shot = true
 
 [node name="shpata" parent="Shoki" unique_id=675845731 instance=ExtResource("9_kles1")]
+position = Vector2(0, 0)
+scale = Vector2(1, 0.7)
 
 [node name="Shield" type="Sprite2D" parent="Shoki" unique_id=516260418]
 visible = false
@@ -232,4 +234,5 @@ scale = Vector2(35, 21.338)
 [connection signal="timeout" from="Shoki/powers/shield_duration" to="Shoki/powers" method="_on_shield_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_cooldown" to="Shoki/powers" method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
+[connection signal="area_entered" from="Shoki/shpata" to="Shoki/shpata" method="_on_area_entered"]
 [connection signal="dealing_dmg" from="Shoki/shpata" to="Camera2D" method="_on_shpata_dealing_dmg"]
