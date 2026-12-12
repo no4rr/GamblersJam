@@ -1,9 +1,8 @@
 extends Line2D
 
 @export var lifetime := 0.1
-@export var tip := Vector2(0, -58)
+@export var tip := Vector2(0, -38)
 
-# Biggest angle between two points of the arc
 const MAX_ANGLE_STEP := deg_to_rad(6)
 
 var emitting := false
