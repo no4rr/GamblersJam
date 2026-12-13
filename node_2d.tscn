@@ -1,8 +1,11 @@
-[gd_scene format=3 uid="uid://c20aaf06p0be6"]
+[gd_scene format=4 uid="uid://c20aaf06p0be6"]
 
 [ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
-[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="1_nr8wp"]
+[ext_resource type="AudioStream" uid="uid://cxw44byxs1j4m" path="res://Souns/hitHurt.wav" id="1_k73cj"]
+[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="1_nr8wp"]
+[ext_resource type="AudioStream" uid="uid://ca1d3bmhouswq" path="res://Souns/laserShoot.wav" id="1_rjqkl"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://djccv5khflq4d" path="res://game_music.gd" id="2_7vxoj"]
 [ext_resource type="Script" uid="uid://dhptspxnxjbw7" path="res://powers.gd" id="3_d21ai"]
 [ext_resource type="Script" uid="uid://0sq4u3ylpkl5" path="res://paddle.gd" id="3_epypp"]
 [ext_resource type="Texture2D" uid="uid://cvd75jm4hqmmj" path="res://Texturat/FinalBall.png" id="3_nr8wp"]
@@ -14,7 +17,7 @@
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://dinoolr0npacx" path="res://Texturat/wallpaper.jpg" id="15_d2bti"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
-[ext_resource type="PackedScene" uid="uid://ywllmpsxnm62" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
 [ext_resource type="PackedScene" path="res://countdown.tscn" id="21_count"]
 [ext_resource type="Script" uid="uid://dolj7st3q3omm" path="res://start_prompt.gd" id="22_start"]
 
@@ -26,7 +29,8 @@ var bounce = 1700
 var ball_dir
 var direction = Vector2.LEFT #fucking kill me pse ka vector2 edhe ngodot
 # bro esht veq ni array me dy vlera its not that deep 
-var last_direction:float
+var last_direction:float 
+
 
 
 # a perdorim typing quirks me dit kush po fol xD 
@@ -120,6 +124,9 @@ const BULLET := preload(\"res://pattern_bullet.gd\")
 const PATTERNS := preload(\"res://paddle_patterns.gd\")
 @onready var powers: Node2D = $\"../powers\"
 const HP_UI := preload(\"res://hp_ui.gd\")
+const HIT_HURT = preload(\"uid://cxw44byxs1j4m\")
+@onready var gettinghit: AudioStreamPlayer2D = $\"../../gettinghit\"
+
 
 @export var enabled := true
 @export var hit_radius := 0.0
@@ -184,16 +191,13 @@ func _physics_process(delta: float) -> void:
 		return
 	if powers and powers.dashing:
 		return
-	for b in get_tree().current_scene.get_children():
-		if b.get_script() == BULLET and b.global_position.distance_to(player.global_position) < b.radius + hit_radius:
-			b.queue_free()
-			bullet_hit()
-			return
+
 
 
 func bullet_hit() -> void:
 	if not enabled or is_dead or invincible > 0.0:
 		return
+	gettinghit.play()
 	hp -= 1
 	if hp_ui:
 		hp_ui.hp = hp
@@ -208,6 +212,7 @@ func die() -> void:
 	is_dead = true
 	GlobalScript.dead = true
 	died.emit()
+	
 	start_shake()
 	player.set_physics_process(false)
 	player.visible = false
@@ -232,7 +237,7 @@ func player_radius() -> float:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
-size = Vector2(46, 129.25)
+size = Vector2(26, 127.625)
 
 [sub_resource type="Gradient" id="Gradient_nr8wp"]
 offsets = PackedFloat32Array(0.024096385, 0.57831323, 1)
@@ -247,6 +252,18 @@ fill_from = Vector2(0.47863248, 0.6196581)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8h00p"]
 size = Vector2(143.40796, 12)
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_rjqkl"]
+data = PackedByteArray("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vgvh9wRDTXhEucb3AOeA76zwfPMNUGvvug9cEQG6+bQ+AuLnAbyfXCxhfCMN98A8HuvnvAC6H330++/nAwHffMK77q4N48HvvhGd8wcXxDBF1zW8DfGfXOET4q4F90UvhvniEwaVwIuu+euiCMIDXICfZx4Kp9889dUbvgny+O+W+HnzB76z1zy4EzsLlPF9wSGjdwnF3wM++8euCVfWVMWfffcHjG94xrgrPghuu++YCuu+D7y57xpXOfUGd989998QZQQ+AIRl11SuDVD667pfffEN891994iN0QX1jK8sB313A7ry57qxmfMFUvgmgwPviw3iL3l1zW5eDOdK4por674Prhc0w5d85QusaV3g+uE+DUTq6xpz7wkPrLrPnqi59Q3jTTBKeaTBDVTpecEPVL4AV8XnLqnPiwLnlhTU6In1DVL65iWEuWENY5dY9c0w1QMcsIAuuco3DfXJz7q4PNIN8VY0QAZdvAp3lwueDRn0C5vPM76ffAACHvrmgjDGrgBTl3z1jCsJC5jXJeMAvfMELmiUQCnvng1Sep3Ae+cbD75jePXEApoN95d9dYAHvgDjj111QuMcD66pXBXfXNICnvm9c0RLmgDzTlQDjSsXAkT757z4WD4MACA998U99w++4uKHznFlDXeBxy6ofeEN4vrvPm5Y5wu+8YFTAc+cDMBheWNNXMQPvOF8999Qvg+++oX1ze+uCxhffeffML4OnPmrmZ95ZQ+aaKc++ZjQDXfPeNBwhfMGgHGd89ZdUwlE+e+++cseCXfPfXNLy5oPqg005d80DAe+YAcsaaDjC75vXXNOfNIIHvvrvrnHHAuXguN3xnS+D5gAEK5z75oCU9UHACld8wFzT3znzRBnBOPWC75z56oMdwnvgi80vgnjO+aM++YKBwgogAy4vVIA99d4XiA99wsIKe+su+YADXfAfPeXF5gAHmhdYwmiAAlG6CLjE+e8APXVIPVAhfEHGFdYQ1ddUwe+aaDhD31EDfeMAFOfXfcPGnPvrPrGAQzTE++H1QF3AL5ppxogFEAN998wrrvmEwuufwX131jnCEK67wpoPWMMPi98wHqZdQE+Y3nz31l1BFOWF75hXXUECE4TGimg9wRADjRAn11jDWNL57p6ogAJd4HGg4U0AwKIAKKuYTQBCOWNBxoET6wEQF800CiAAwFge+scYn11DfXfWNAopz4N40HCAAAAFQaaBRCcaKuYDfOVK66ohNAFddUHvrHPiwKaDjQcaX1zDeEK6767754ACJ4HGhdYwA6BVwAAAAAAAFFXAAAAAAA=")
+format = 3
+mix_rate = 96000
+stereo = true
+tags = {
+"album": "Game SFX ",
+"artist": "Final Boss",
+"title": "UI Button Click Game",
+"tracknumber": "4"
+}
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keybox"]
 bg_color = Color(0.08, 0.08, 0.1, 0.9)
 border_width_left = 1
@@ -256,6 +273,19 @@ border_width_bottom = 1
 border_color = Color(0.85, 0.85, 0.9, 1)
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1809266652]
+
+[node name="shooting" type="AudioStreamPlayer2D" parent="." unique_id=266582999]
+position = Vector2(-524, 0)
+stream = ExtResource("1_rjqkl")
+volume_db = -67.15
+max_distance = 20.0
+
+[node name="gettinghit" type="AudioStreamPlayer2D" parent="." unique_id=1026864101]
+position = Vector2(-524, 0)
+stream = ExtResource("1_k73cj")
+volume_db = -12.761
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("1_nr8wp")]
 offset_left = -587.0
@@ -340,7 +370,7 @@ script = ExtResource("3_epypp")
 [node name="shootTime" type="Timer" parent="PONG1" unique_id=1570268790]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG1" unique_id=1489748220]
-position = Vector2(-16, 1)
+position = Vector2(-4.5, 1)
 shape = SubResource("RectangleShape2D_3jmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG1" unique_id=1810262977]
@@ -376,7 +406,7 @@ script = ExtResource("3_epypp")
 shoot_dir = 3.142
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PONG2" unique_id=704121376]
-position = Vector2(6, 0)
+position = Vector2(-4, 0.8125)
 shape = SubResource("RectangleShape2D_3jmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="PONG2" unique_id=2057530672]
@@ -438,6 +468,9 @@ offset_left = -294.0
 offset_top = -210.0
 offset_right = -294.0
 offset_bottom = -210.0
+
+[node name="button click" type="AudioStreamPlayer2D" parent="Options" unique_id=1738371015]
+stream = SubResource("AudioStreamWAV_rjqkl")
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
 wait_time = 420.0
@@ -515,7 +548,11 @@ offset_top = 473.0
 offset_right = 144.0
 offset_bottom = 2393.0
 rotation = -1.5677463
+mouse_filter = 2
 texture = ExtResource("15_d2bti")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1511164202]
+script = ExtResource("2_7vxoj")
 
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]

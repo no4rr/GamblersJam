@@ -1,9 +1,19 @@
 extends Node2D
 
+const GAME_MUSIC := preload("res://game_music.gd")
+@onready var button_manager: Control = $Node2D/Pongatory/ButtonManager
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$Node2D.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	move_child($Panel, -1)
+	move_child($Options, -1)
+	var music = AudioStreamPlayer.new()
+	music.set_script(GAME_MUSIC)
+	music.song = $startsong.stream
+	$startsong.queue_free()
+	add_child(music)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _show_difficulty(open: bool) -> void:
 	$Panel.visible = open
-	$ButtonManager.visible = not open
+	button_manager.visible = not open
 
 
 func _on_normal_pressed() -> void:

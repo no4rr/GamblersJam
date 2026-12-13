@@ -1,6 +1,7 @@
 extends Area2D
 
 signal hit_player
+@onready var gettinghit: AudioStreamPlayer2D = $gettinghit
 
 var dir := Vector2.RIGHT
 var speed := 200.0
@@ -28,6 +29,7 @@ static var glow_material: CanvasItemMaterial
 
 
 func _ready() -> void:
+	print()	
 	monitorable = false
 	var shape := CircleShape2D.new()
 	shape.radius = radius
@@ -92,7 +94,7 @@ func _draw() -> void:
 	glow.modulate = c
 	draw_circle(Vector2.ZERO, radius, c)
 	draw_circle(Vector2.ZERO, radius * 0.5, Color.WHITE)
-
+	
 	
 
 func _on_body_entered(body: Node2D) -> void:

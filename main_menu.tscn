@@ -2,41 +2,64 @@
 
 [ext_resource type="Script" uid="uid://c0cfmky86bbqi" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="2_7vrkn"]
-[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="2_fu7sn"]
+[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="2_fu7sn"]
+[ext_resource type="AudioStream" uid="uid://cxba744hg5kyd" path="res://Souns/Time to Leave.mp3" id="4_jix8l"]
+[ext_resource type="Texture2D" uid="uid://cfag4hop8bjy" path="res://background/bg.png" id="5_qe12f"]
+[ext_resource type="Texture2D" uid="uid://coqt0w55xmvud" path="res://background/pongatory.png" id="6_8qtwp"]
+[ext_resource type="Texture2D" uid="uid://dsy1jslemcvy7" path="res://background/girls.png" id="7_dy7ct"]
+
+[sub_resource type="Animation" id="Animation_qe12f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8qtwp"]
+resource_name = "girlsspreading"
+length = 5.0666666
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker_2",
+"time": -0.23333332
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker",
+"time": 5.04
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dy7ct"]
+_data = {
+&"RESET": SubResource("Animation_qe12f"),
+&"girlsspreading": SubResource("Animation_8qtwp")
+}
 
 [node name="MainMenu" type="Node2D" unique_id=302179622]
 script = ExtResource("1_06t4h")
 
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("2_fu7sn")]
-
-[node name="ButtonManager" type="Control" parent="." unique_id=877696275]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="start" type="Button" parent="ButtonManager" unique_id=524182717]
-layout_mode = 0
-offset_left = 530.0
-offset_top = 355.0
-offset_right = 576.0
-offset_bottom = 386.0
-text = "Start"
-
-[node name="options" type="Button" parent="ButtonManager" unique_id=1340647916]
-layout_mode = 0
-offset_left = 521.0
-offset_top = 398.0
-offset_right = 591.0
-offset_bottom = 429.0
-text = "Options"
-
-[node name="Label" type="Label" parent="." unique_id=1849102229]
-offset_left = 515.0
-offset_top = 290.0
-offset_right = 594.0
-offset_bottom = 313.0
-text = "PONGIUM"
+offset_top = -3.0
+offset_bottom = 37.0
 
 [node name="Options" parent="." unique_id=1415891382 instance=ExtResource("2_7vrkn")]
 visible = false
@@ -79,7 +102,59 @@ text = "Normal"
 layout_mode = 2
 text = "I will never get hit"
 
-[connection signal="pressed" from="ButtonManager/start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="ButtonManager/options" to="Options" method="_on_options_pressed"]
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=2076813419]
+
+[node name="startsong" type="AudioStreamPlayer2D" parent="." unique_id=1935367069]
+position = Vector2(-19, -25)
+stream = ExtResource("4_jix8l")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=615014045]
+position = Vector2(576, 326.5)
+scale = Vector2(1.789, 1.8)
+
+[node name="Bg" type="Sprite2D" parent="Node2D" unique_id=827472873]
+position = Vector2(-1.3099525e-05, -1.3867339)
+scale = Vector2(1.0061487, 0.99998796)
+texture = ExtResource("5_qe12f")
+
+[node name="Pongatory" type="Sprite2D" parent="Node2D" unique_id=996773410]
+position = Vector2(-5.5651855, 7.465439)
+scale = Vector2(0.9947826, 1)
+texture = ExtResource("6_8qtwp")
+
+[node name="Girls" type="Sprite2D" parent="Node2D/Pongatory" unique_id=434707339]
+position = Vector2(5.3133993, -8.159912)
+scale = Vector2(1.0105476, 0.9961419)
+texture = ExtResource("7_dy7ct")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D/Pongatory/Girls" unique_id=1941798127]
+libraries/ = SubResource("AnimationLibrary_dy7ct")
+
+[node name="ButtonManager" type="Control" parent="Node2D/Pongatory" unique_id=877696275]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -316.6434
+offset_top = -188.01845
+offset_right = -276.6434
+offset_bottom = -148.01845
+
+[node name="start" type="Button" parent="Node2D/Pongatory/ButtonManager" unique_id=524182717]
+layout_mode = 0
+offset_left = 258.72546
+offset_top = 210.27522
+offset_right = 372.72546
+offset_bottom = 241.27522
+text = "Start"
+
+[node name="options" type="Button" parent="Node2D/Pongatory/ButtonManager" unique_id=1340647916]
+layout_mode = 0
+offset_left = 254.80939
+offset_top = 246.77292
+offset_right = 379.8094
+offset_bottom = 277.77295
+text = "Options"
+
 [connection signal="pressed" from="Panel/VBox/Button" to="." method="_on_normal_pressed"]
 [connection signal="pressed" from="Panel/VBox/Button2" to="." method="_on_hard_pressed"]
+[connection signal="pressed" from="Node2D/Pongatory/ButtonManager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Node2D/Pongatory/ButtonManager/options" to="Options" method="_on_options_pressed"]

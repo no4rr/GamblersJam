@@ -29,6 +29,10 @@ static var last_counted_frame := -1
 @export var spawn_offset := 30.0
 @export var clear_radius := 110.0
 @export var clear_when_shoki_within := 300.0
+@export var shoot_sound_node: AudioStreamPlayer2D
+@export var shoot_sound: AudioStream = preload("res://Souns/laserShoot.wav")
+@export var shoot_volume_db := -10.0
+@export var shoot_sound_gap := 0.08
 
 @onready var paddle = get_parent()
 @onready var shoki: CharacterBody2D = paddle.get_node("../Shoki")
@@ -40,6 +44,7 @@ var pattern_index := 0
 var attack_count := 0
 var attacking := false
 var run_id := 0
+var last_shot_sound := -1.0
 
 
 func level_up() -> void:
@@ -389,6 +394,22 @@ func fire(angle_deg: float, speed: float, curve := 0.0, extra := {}) -> void:
 	b.color = b.color.lerp(max_level_color, level())
 	b.hit_player.connect(_on_bullet_hit)
 	get_tree().current_scene.add_child(b)
+	play_shoot_sound()
+
+
+func play_shoot_sound() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - last_shot_sound < shoot_sound_gap:
+		return
+	last_shot_sound = now
+	if shoot_sound_node == null:
+		shoot_sound_node = AudioStreamPlayer2D.new()
+		shoot_sound_node.stream = shoot_sound
+		shoot_sound_node.volume_db = shoot_volume_db
+		shoot_sound_node.max_polyphony = 4
+		add_child(shoot_sound_node)
+	shoot_sound_node.global_position = muzzle()
+	shoot_sound_node.play()
 
 
 func _on_bullet_hit() -> void:
