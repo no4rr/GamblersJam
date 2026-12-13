@@ -10,13 +10,15 @@ static var last_counted_frame := -1
 @export var require_unlock := true
 @export var windup := 0.25
 @export var pause_between_patterns := 0.4
+@export var final_level_pause := 0.55
 @export var finish_pattern_when_faced := true
 @export var start_speed := 80.0
 @export var full_speed := 110.0
 @export var levels_to_full := 4
-@export var minutes_to_full_speed := 10.0
+@export var minutes_to_full_speed := 8.6
 @export var start_density := 0.22
-@export var bullet_color := Color(1, 1, 0.5)
+@export var max_density := 0.8
+@export var bullet_color := Color(0.706, 0.706, 0.431)
 @export var max_level_color := Color(1, 0.1, 0.1)
 @export var kill_on_hit := false
 @export var bullet_size := 6.0
@@ -24,6 +26,7 @@ static var last_counted_frame := -1
 @export var bomb_every := 6
 @export var wall_gap_extra := 36.0
 @export var wall_count := 4
+@export var max_walls := 2
 @export var wall_interval_min := 1.4
 @export var wall_interval_max := 1.8
 @export var spawn_offset := 30.0
@@ -74,7 +77,7 @@ func clear_near_paddle() -> void:
 		return
 	for b in get_tree().current_scene.get_children():
 		if b.get_script() == BULLET and b.global_position.distance_to(paddle.global_position) < clear_radius:
-			b.queue_free()
+			b.vanish()
 
 
 func is_facing_away() -> bool:
@@ -106,7 +109,7 @@ func spd() -> float:
 
 
 func density() -> float:
-	return lerpf(start_density, 1.0, level())
+	return minf(lerpf(start_density, 1.0, level()), max_density)
 
 
 func amount(n: int, minimum := 1) -> int:
@@ -158,7 +161,7 @@ func attack_loop(id: int) -> void:
 			"rotating_cross": await rotating_cross(id)
 		if not still_running(id) or not is_facing_away():
 			break
-		await wait(pause_between_patterns)
+		await wait(final_level_pause if level() >= 1.0 else pause_between_patterns)
 	if id == run_id:
 		attacking = false
 
@@ -296,7 +299,7 @@ func wave_wall(id: int) -> void:
 	var high := bounds.y - half_gap - 30.0
 	var wall_speed := spd()
 	var gap := clampf(shoki.global_position.dot(side), low, high)
-	for w in amount(wall_count, 1):
+	for w in mini(amount(wall_count, 1), max_walls):
 		if not still_running(id): return
 		var y := gap - half_gap
 		while y >= bounds.x:

@@ -5,6 +5,8 @@ extends AudioStreamPlayer
 @export var dulled_volume_db := -8.0
 @export var dulled_cutoff_hz := 700.0
 @export var fade_speed := 5.0
+@export var slowmo_pitch := 0.65
+@export var pitch_speed := 3.0
 
 const MUSIC_BUS := "Music"
 
@@ -40,6 +42,9 @@ func setup_bus() -> void:
 
 
 func _process(delta: float) -> void:
+	var slowed := Engine.time_scale < 1.0
+	var real_delta := delta / maxf(Engine.time_scale, 0.01)
+	pitch_scale = move_toward(pitch_scale, slowmo_pitch if slowed else 1.0, pitch_speed * real_delta)
 	var target := 1.0 if options and options.visible else 0.0
 	dull = move_toward(dull, target, fade_speed * delta)
 	volume_db = base_volume + dulled_volume_db * dull

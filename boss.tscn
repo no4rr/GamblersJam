@@ -11,8 +11,22 @@
 [ext_resource type="Script" uid="uid://dxqj4ybsddqg8" path="res://shield.gd" id="10_km2bi"]
 [ext_resource type="Script" uid="uid://coiydmsqsftxn" path="res://boss_camera.gd" id="12_h3lj5"]
 [ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="13_1s1j2"]
-[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
-[ext_resource type="PackedScene" uid="uid://de17o6aag45vc" path="res://boss_health_bar.tscn" id="21_hp"]
+[ext_resource type="PackedScene" uid="uid://ywllmpsxnm62" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" uid="uid://bvre38knp15qs" path="res://boss_health_bar.tscn" id="21_hp"]
+[ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="22_opt"]
+[ext_resource type="Script" uid="uid://byjcm0nd0xbb7" path="res://die.gd" id="23_die"]
+[ext_resource type="Script" uid="uid://bo0wt7e4nshfs" path="res://boss_attacks.gd" id="24_attacks"]
+[ext_resource type="AudioStream" uid="uid://cxw44byxs1j4m" path="res://Souns/hitHurt.wav" id="25_hurt"]
+[ext_resource type="Texture2D" uid="uid://dinoolr0npacx" path="res://Texturat/wallpaper.jpg" id="26_paper"]
+[ext_resource type="Shader" uid="uid://dwo8xtckstckq" path="res://wallpaper.gdshader" id="27_wall"]
+[ext_resource type="Script" uid="uid://djccv5khflq4d" path="res://game_music.gd" id="28_music"]
+[ext_resource type="AudioStream" uid="uid://d3us26newy7ro" path="res://Souns/Nightbreed - Darkvine Music.mp3" id="29_song"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wall"]
+shader = ExtResource("27_wall")
+shader_parameter/back_color = Color(0.085, 0.085, 0.11, 1)
+shader_parameter/line_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/line_brightness = 0.2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we8h1"]
 size = Vector2(36.666668, 129.25)
@@ -31,16 +45,18 @@ fill_from = Vector2(0.47863248, 0.6196581)
 resource_name = "ShokiMovement"
 script/source = "extends CharacterBody2D
 
-@export var speed := 500.0
-@export var accel := 1200.0 
+@export var speed := 400.0
+@export var accel := 4000.0
+@export var dash_accel := 1200.0
 @export var speed_gain := 0.0  
 
 func _physics_process(delta: float) -> void:
+	var grip: float = dash_accel if $powers.dashing else accel
 	if GlobalScript.playerCanMove:
 		var input := Input.get_vector(\"ui_left\", \"ui_right\", \"ui_up\", \"ui_down\")
-		velocity = velocity.move_toward(input * speed, accel * delta)
+		velocity = velocity.move_toward(input * speed, grip * delta)
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, accel * delta)
+		velocity = velocity.move_toward(Vector2.ZERO, grip * delta)
 
 	var collision := move_and_collide(velocity * delta)
 	if collision:
@@ -90,6 +106,22 @@ size = Vector2(7.3880615, 702)
 position = Vector2(578, 323)
 script = ExtResource("12_h3lj5")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1982166700]
+z_index = -7
+material = SubResource("ShaderMaterial_wall")
+offset_left = -358.0
+offset_top = 796.0
+offset_right = 722.0
+offset_bottom = 2716.0
+rotation = -1.5677463
+mouse_filter = 2
+texture = ExtResource("26_paper")
+
+[node name="gettinghit" type="AudioStreamPlayer2D" parent="." unique_id=1443451783]
+position = Vector2(578, 323)
+stream = ExtResource("25_hurt")
+volume_db = -12.761
+
 [node name="PONG1" type="StaticBody2D" parent="." unique_id=1050966989 groups=["paddles"]]
 position = Vector2(576, 49)
 rotation = 1.5707964
@@ -129,7 +161,7 @@ position = Vector2(555, 6)
 [node name="Shoki" type="CharacterBody2D" parent="." unique_id=1065925956]
 position = Vector2(603, 517)
 rotation = 1.5707964
-scale = Vector2(2, 2)
+scale = Vector2(1.6, 1.6)
 script = SubResource("GDScript_1s1j2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Shoki" unique_id=593333202]
@@ -193,6 +225,11 @@ scale = Vector2(0.6, 0.6)
 texture = ExtResource("9_1s1j2")
 script = ExtResource("10_km2bi")
 
+[node name="die" type="Node2D" parent="Shoki" unique_id=1121714412]
+script = ExtResource("23_die")
+reset_run_on_death = false
+scene_after_death = "res://node_2d.tscn"
+
 [node name="Toka" type="StaticBody2D" parent="." unique_id=2118850966]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Toka" unique_id=33734745]
@@ -215,20 +252,39 @@ position = Vector2(1203, 329)
 scale = Vector2(8.04, 1)
 shape = SubResource("RectangleShape2D_kles1")
 
+[node name="Attacks" type="Node2D" parent="." unique_id=303459274]
+script = ExtResource("24_attacks")
+
 [node name="ColorRect" parent="." unique_id=493111546 instance=ExtResource("13_1s1j2")]
-offset_left = -94.0
-offset_top = -82.99999
-offset_right = -54.0
-offset_bottom = -42.999992
-scale = Vector2(35, 21.338)
+offset_left = -113.0
+offset_top = -96.0
+offset_right = -73.0
+offset_bottom = -56.0
+scale = Vector2(35.760002, 21.817999)
 
 [node name="AbilityBar" parent="." unique_id=812033273 instance=ExtResource("20_bar")]
 
-[node name="Slots" parent="AbilityBar" index="0"]
+[node name="Slots" parent="AbilityBar" index="0" unique_id=1663579682]
 offset_top = -118.0
 offset_bottom = -54.0
 
 [node name="BossHealthBar" parent="." unique_id=1684114100 instance=ExtResource("21_hp")]
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=457293301]
+layer = 10
+
+[node name="Options" parent="PauseLayer" unique_id=173227775 instance=ExtResource("22_opt")]
+visible = false
+offset_left = 291.0
+offset_top = 134.0
+offset_right = 291.0
+offset_bottom = 134.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1543630929]
+volume_db = -6.0
+script = ExtResource("28_music")
+song = ExtResource("29_song")
+options_path = NodePath("../PauseLayer/Options")
 
 [connection signal="death" from="PONG1" to="Camera2D" method="_on_pong_1_death"]
 [connection signal="timeout" from="Shoki/powers/shield_cooldown" to="Shoki/powers" method="_on_shield_cooldown_timeout"]
@@ -240,3 +296,5 @@ offset_bottom = -54.0
 [connection signal="timeout" from="Shoki/powers/slowmo_cooldown" to="Shoki/powers" method="_on_slowmo_cooldown_timeout"]
 [connection signal="area_entered" from="Shoki/shpata" to="Shoki/shpata" method="_on_area_entered"]
 [connection signal="dealing_dmg" from="Shoki/shpata" to="Camera2D" method="_on_shpata_dealing_dmg"]
+
+[editable path="AbilityBar"]

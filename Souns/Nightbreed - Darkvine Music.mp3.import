@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3us26newy7ro"
+path="res://.godot/imported/Nightbreed - Darkvine Music.mp3-0c7abf942073c31ee93fde9d4e7c7621.mp3str"
+
+[deps]
+
+source_file="res://Souns/Nightbreed - Darkvine Music.mp3"
+dest_files=["res://.godot/imported/Nightbreed - Darkvine Music.mp3-0c7abf942073c31ee93fde9d4e7c7621.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

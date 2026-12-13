@@ -30,12 +30,21 @@ func _update_looks() -> void:
 	$Icon.texture = cropped
 
 
+func _show_key(text: String) -> void:
+	if $KeyBadge/Key.text == text:
+		return
+	$KeyBadge/Key.text = text
+	$KeyBadge.offset_left = 0.0
+	$KeyBadge.offset_right = 0.0
+
+
 func update(powers: Node, has_sword_equipped: bool) -> void:
 	var is_ready: bool = powers.get("has_" + ability)
 	var timer: Timer = powers.get_node(ability + ("_duration" if ability == "sword" else "_cooldown"))
 	var cooling := not is_ready and not timer.is_stopped()
 	var owned := is_ready or cooling or (ability == "sword" and has_sword_equipped)
 
+	_show_key(GlobalScript.pad_label(ability) if GlobalScript.using_pad else key)
 	visible = owned
 	$Sweep.visible = cooling
 	$Time.visible = cooling

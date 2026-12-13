@@ -1,5 +1,10 @@
 extends Camera2D
 const FLASH_FADE := 0.2
+const RUN := preload("res://run_state.gd")
+const SFX := preload("res://sfx.gd")
+const DEATH_SOUND := preload("res://Souns/boss_death.wav")
+const DEATH_TIME := 2.1
+const DEATH_SHAKE := 14.0
 
 var shake = 0
 
@@ -29,7 +34,19 @@ func flash(strength: float) -> void:
 
 
 func _on_pong_1_death() -> void:
-	shake = 15
 	#flash(1)
-	await get_tree().create_timer(1.5).timeout
+	RUN.boss_killed()
+	SFX.play(get_tree(), DEATH_SOUND)
+
+	var boss: Node2D = $"../PONG1"
+	boss.set_physics_process(false)
+	boss.paddle_velocity = 0.0
+	var home := boss.position
+	var rattle := func(strength: float) -> void:
+		boss.position = home + Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+		shake = strength
+	var tween := create_tween()
+	tween.set_ignore_time_scale()
+	tween.tween_method(rattle, DEATH_SHAKE, 4.0, DEATH_TIME)
+	await tween.finished
 	get_tree().change_scene_to_file("res://node_2d.tscn")

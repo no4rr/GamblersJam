@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c0cfmky86bbqi" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://cjsxpdox5d601" path="res://options.tscn" id="2_7vrkn"]
-[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="2_fu7sn"]
+[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="2_fu7sn"]
 [ext_resource type="AudioStream" uid="uid://cxba744hg5kyd" path="res://Souns/Time to Leave.mp3" id="4_jix8l"]
 [ext_resource type="Texture2D" uid="uid://cfag4hop8bjy" path="res://background/bg.png" id="5_qe12f"]
 [ext_resource type="Texture2D" uid="uid://coqt0w55xmvud" path="res://background/pongatory.png" id="6_8qtwp"]
 [ext_resource type="Texture2D" uid="uid://dsy1jslemcvy7" path="res://background/girls.png" id="7_dy7ct"]
+[ext_resource type="Theme" path="res://ui_theme.tres" id="ui_theme"]
 
 [sub_resource type="Animation" id="Animation_qe12f"]
 length = 0.001
@@ -63,17 +64,18 @@ offset_bottom = 37.0
 
 [node name="Options" parent="." unique_id=1415891382 instance=ExtResource("2_7vrkn")]
 visible = false
-offset_left = 260.0
-offset_top = 170.0
-offset_right = 260.0
-offset_bottom = 170.0
+offset_left = 291.0
+offset_top = 134.0
+offset_right = 291.0
+offset_bottom = 134.0
 
 [node name="Panel" type="Panel" parent="." unique_id=938588017]
 visible = false
-offset_left = 415.0
-offset_top = 330.0
-offset_right = 695.0
-offset_bottom = 490.0
+offset_left = 336.0
+offset_top = 336.0
+offset_right = 816.0
+offset_bottom = 556.0
+theme = ExtResource("ui_theme")
 
 [node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1207734519]
 layout_mode = 1
@@ -95,10 +97,12 @@ text = "Select difficulty"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Panel/VBox" unique_id=1841557577]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Normal"
 
 [node name="Button2" type="Button" parent="Panel/VBox" unique_id=1443478176]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "I will never get hit"
 
@@ -140,9 +144,9 @@ offset_bottom = -148.01845
 
 [node name="start" type="Button" parent="Node2D/Pongatory/ButtonManager" unique_id=524182717]
 layout_mode = 0
-offset_left = 258.72546
+offset_left = 254.80939
 offset_top = 210.27522
-offset_right = 372.72546
+offset_right = 379.8094
 offset_bottom = 241.27522
 text = "Start"
 

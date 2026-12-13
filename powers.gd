@@ -9,6 +9,11 @@ extends Node2D
 @onready var shield_duration: Timer = $shield_duration
 @onready var sword_duration: Timer = $sword_duration
 
+const SFX := preload("res://sfx.gd")
+const DASH_SOUND := preload("res://Souns/dash.wav")
+const SHIELD_SOUND := preload("res://Souns/shield.wav")
+const SWORD_SOUND := preload("res://Souns/sword.wav")
+
 signal dealing_dmg
 
 var dash_speed = 400
@@ -55,7 +60,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shield") and has_shield:
 		shield()
 		
-	if Input.is_action_just_pressed("ui_accept") and has_sword:
+	if Input.is_action_just_pressed("attack") and has_sword:
 		attack()
 
 func slowmo() -> void:
@@ -67,6 +72,7 @@ func slowmo() -> void:
 func shield() -> void:
 	has_shield = false
 	shielding = true
+	SFX.play(get_tree(), SHIELD_SOUND, -12.0)
 	shoki.get_node("Shield").visible = true
 	shield_duration.start()
 	shield_cooldown.start()
@@ -74,6 +80,7 @@ func shield() -> void:
 func dash() -> void:
 	has_dash = false
 	dashing = true
+	SFX.play(get_tree(), DASH_SOUND, 4.0)
 	
 	if get_tree().current_scene.name == "boss":
 		var direction := Vector2.ZERO
@@ -95,6 +102,7 @@ func attack() -> void:
 	var tween = create_tween()
 	
 	has_sword = false
+	SFX.play(get_tree(), SWORD_SOUND, -8.0)
 	sword_duration.start()
 	toggle_attack()
 	

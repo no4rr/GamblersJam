@@ -9,6 +9,8 @@ const FREEZE := 0.5
 const FLASH_STRENGTH := 0.7
 const FLASH_FADE := 0.2
 
+const RUN := preload("res://run_state.gd")
+
 var transitioning := false
 
 
@@ -17,9 +19,10 @@ func _ready() -> void:
 
 
 func _on_start_boss(paddle: Area2D) -> void:
-	if transitioning:
+	if transitioning or RUN.dead_paddle != "":
 		return
 	transitioning = true
+	RUN.save(get_tree().current_scene, paddle)
 
 	get_tree().paused = true
 	process_mode = Node.PROCESS_MODE_ALWAYS

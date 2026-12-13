@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dlsov0wr3bnxl" path="res://camera_2d.gd" id="1_0h7mo"]
 [ext_resource type="AudioStream" uid="uid://cxw44byxs1j4m" path="res://Souns/hitHurt.wav" id="1_k73cj"]
-[ext_resource type="PackedScene" uid="uid://dw5chbb8o8yqy" path="res://shader_globals_override.tscn" id="1_nr8wp"]
+[ext_resource type="PackedScene" uid="uid://bn7g7b4g8in1h" path="res://shader_globals_override.tscn" id="1_nr8wp"]
 [ext_resource type="AudioStream" uid="uid://ca1d3bmhouswq" path="res://Souns/laserShoot.wav" id="1_rjqkl"]
 [ext_resource type="Texture2D" uid="uid://bkui7vkoj08qk" path="res://PONG_PADDLE.png" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://djccv5khflq4d" path="res://game_music.gd" id="2_7vxoj"]
@@ -17,9 +17,13 @@
 [ext_resource type="Script" uid="uid://cjicut6ddncto" path="res://shpata_timer.gd" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://dinoolr0npacx" path="res://Texturat/wallpaper.jpg" id="15_d2bti"]
 [ext_resource type="Texture2D" uid="uid://ujxmpfdk7ccn" path="res://Texturat/shield.png" id="16_7vxoj"]
-[ext_resource type="PackedScene" path="res://ability_bar.tscn" id="20_bar"]
+[ext_resource type="PackedScene" uid="uid://ywllmpsxnm62" path="res://ability_bar.tscn" id="20_bar"]
 [ext_resource type="PackedScene" path="res://countdown.tscn" id="21_count"]
 [ext_resource type="Script" uid="uid://dolj7st3q3omm" path="res://start_prompt.gd" id="22_start"]
+[ext_resource type="Shader" uid="uid://dwo8xtckstckq" path="res://wallpaper.gdshader" id="23_wall"]
+[ext_resource type="Script" uid="uid://c3trf2w6nqjy1" path="res://open_sides.gd" id="24_open"]
+[ext_resource type="Script" path="res://die.gd" id="25_die"]
+[ext_resource type="Theme" uid="uid://btwo41bqk1trn" path="res://ui_theme.tres" id="ui_theme"]
 
 [sub_resource type="GDScript" id="GDScript_0e48y"]
 resource_name = "ShokiMovement"
@@ -114,128 +118,6 @@ fill_to = Vector2(0.5, 0)
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="GDScript" id="GDScript_1rmka"]
-script/source = "
-extends Node2D
-
-signal died
-
-const BULLET := preload(\"res://pattern_bullet.gd\")
-const PATTERNS := preload(\"res://paddle_patterns.gd\")
-@onready var powers: Node2D = $\"../powers\"
-const HP_UI := preload(\"res://hp_ui.gd\")
-const HIT_HURT = preload(\"uid://cxw44byxs1j4m\")
-@onready var gettinghit: AudioStreamPlayer2D = $\"../../gettinghit\"
-
-
-@export var enabled := true
-@export var hit_radius := 0.0
-@export var restart_delay := 0.8
-@export var reset_run_on_death := true
-@export_file(\"*.tscn\") var scene_after_death := \"\"
-@export var death_shake := 15.0
-@export var shake_fade := 30.0
-@export var invincible_time := 1.0
-
-@onready var player: Node2D = get_parent()
-
-var is_dead := false
-var shake := 0.0
-var cam: Camera2D
-var hp := 1
-var invincible := 0.0
-var hp_ui: CanvasLayer
-
-
-func _ready() -> void:
-	
-	GlobalScript.dead = false
-	if hit_radius <= 0.0:
-		hit_radius = player_radius()
-	hp = GlobalScript.max_hp
-	if hp > 1:
-		hp_ui = HP_UI.new()
-		hp_ui.max_hp = hp
-		hp_ui.hp = hp
-		add_child(hp_ui)
-
-
-func _process(delta: float) -> void:
-	if shake <= 0.0 or not is_instance_valid(cam):
-		return
-	cam.offset = Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
-	shake = move_toward(shake, 0.0, shake_fade * delta)
-	if shake <= 0.0:
-		cam.offset = Vector2.ZERO
-
-
-func start_shake() -> void:
-	cam = get_viewport().get_camera_2d()
-	if cam == null:
-		return
-	if \"shake\" in cam:
-		cam.shake = death_shake
-	else:
-		shake = death_shake
-
-
-func _physics_process(delta: float) -> void:
-	if invincible > 0.0:
-		invincible -= delta
-		player.modulate.a = 0.3 if invincible > 0.0 and fmod(invincible, 0.2) > 0.1 else 1.0
-		return
-	if not enabled or is_dead:
-		return
-	var powers = player.get_node_or_null(\"powers\")
-	if powers and powers.shielding:
-		return
-	if powers and powers.dashing:
-		return
-
-
-
-func bullet_hit() -> void:
-	if not enabled or is_dead or invincible > 0.0:
-		return
-	gettinghit.play()
-	hp -= 1
-	if hp_ui:
-		hp_ui.hp = hp
-	if hp <= 0:
-		die()
-	else:
-		invincible = invincible_time
-		start_shake()
-
-
-func die() -> void:
-	is_dead = true
-	GlobalScript.dead = true
-	died.emit()
-	
-	start_shake()
-	player.set_physics_process(false)
-	player.visible = false
-	if reset_run_on_death:
-		PATTERNS.play_time = 0.0
-	await get_tree().create_timer(restart_delay).timeout
-	if not is_inside_tree():
-		return
-	if scene_after_death == \"\":
-		get_tree().reload_current_scene()
-	else:
-		get_tree().change_scene_to_file(scene_after_death)
-
-
-func player_radius() -> float:
-	var col := player.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
-	if col:
-		var circle := col.shape as CircleShape2D
-		if circle:
-			return circle.radius * absf(col.global_scale.y)
-	return 10.0
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jmvb"]
 size = Vector2(26, 127.625)
 
@@ -271,6 +153,12 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.85, 0.85, 0.9, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wall"]
+shader = ExtResource("23_wall")
+shader_parameter/back_color = Color(0.085, 0.085, 0.11, 1)
+shader_parameter/line_color = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/line_brightness = 0.2
 
 [node name="Node2D" type="Node2D" unique_id=977857486]
 
@@ -361,7 +249,7 @@ texture = ExtResource("16_7vxoj")
 script = ExtResource("7_nr8wp")
 
 [node name="die" type="Node2D" parent="Shoki" unique_id=518487239]
-script = SubResource("GDScript_1rmka")
+script = ExtResource("25_die")
 
 [node name="PONG1" type="Area2D" parent="." unique_id=2121771423 groups=["paddles"]]
 position = Vector2(-555, -6)
@@ -454,26 +342,28 @@ position = Vector2(-5.037317, -4)
 shape = SubResource("RectangleShape2D_8h00p")
 
 [node name="pause" type="Button" parent="." unique_id=878621239]
-offset_left = -571.0
+offset_left = -560.0
 offset_top = -312.0
-offset_right = -516.0
-offset_bottom = -281.0
-text = "pause
-"
+offset_right = -496.0
+offset_bottom = -248.0
+focus_mode = 0
+theme = ExtResource("ui_theme")
+theme_override_font_sizes/font_size = 48
+text = "||"
 
 [node name="Options" parent="." unique_id=1415891382 instance=ExtResource("6_kdubu")]
 process_mode = 2
 visible = false
-offset_left = -294.0
-offset_top = -210.0
-offset_right = -294.0
-offset_bottom = -210.0
+offset_left = -285.0
+offset_top = -190.0
+offset_right = -285.0
+offset_bottom = -190.0
 
 [node name="button click" type="AudioStreamPlayer2D" parent="Options" unique_id=1738371015]
 stream = SubResource("AudioStreamWAV_rjqkl")
 
 [node name="Shpata timer" type="Timer" parent="." unique_id=386257758]
-wait_time = 420.0
+wait_time = 360.0
 one_shot = true
 autostart = true
 script = ExtResource("12_nr8wp")
@@ -489,60 +379,61 @@ script = ExtResource("22_start")
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 132.0
-offset_bottom = 196.0
+offset_bottom = 204.0
 mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Press" type="Label" parent="StartPrompt/Row" unique_id=1436188614]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "PRESS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="W" type="PanelContainer" parent="StartPrompt/Row" unique_id=236330348]
-custom_minimum_size = Vector2(28, 28)
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_keybox")
 
 [node name="Key" type="Label" parent="StartPrompt/Row/W" unique_id=821857410]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "W"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Or" type="Label" parent="StartPrompt/Row" unique_id=1912739145]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "OR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="A" type="PanelContainer" parent="StartPrompt/Row" unique_id=151547891]
-custom_minimum_size = Vector2(28, 28)
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_keybox")
 
 [node name="Key" type="Label" parent="StartPrompt/Row/A" unique_id=515686133]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "A"
+theme_override_font_sizes/font_size = 36
+text = "S"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ToStart" type="Label" parent="StartPrompt/Row" unique_id=516385117]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 36
 text = "TO START"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=678027610]
 z_index = -7
+material = SubResource("ShaderMaterial_wall")
 offset_left = -936.0
 offset_top = 473.0
 offset_right = 144.0
@@ -553,6 +444,9 @@ texture = ExtResource("15_d2bti")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1511164202]
 script = ExtResource("2_7vxoj")
+
+[node name="OpenSides" type="Node" parent="." unique_id=696136250]
+script = ExtResource("24_open")
 
 [connection signal="timeout" from="Shoki/powers/slowmo_duration" to="Shoki/powers" method="_on_slowmo_duration_timeout"]
 [connection signal="timeout" from="Shoki/powers/dash_duration" to="Shoki/powers" method="_on_dash_duration_timeout"]

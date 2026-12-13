@@ -3,11 +3,17 @@ const SHPATA = preload("uid://by1c3uomu4jwt")
 
 var type
 
+const SFX := preload("res://sfx.gd")
+const PICKUP_SOUND := preload("res://Souns/item_pickup.wav")
+
 const FRAME := 0.05
+const BULLET := preload("res://pattern_bullet.gd")
 
 func _ready() -> void:
 	var sprite: Sprite2D = $Sprite2D
 	var full := sprite.scale
+	var glow := BULLET.make_glow(16.0)
+	add_child(glow)
 	sprite.scale = full * 1.2
 
 	var tween := create_tween()
@@ -35,4 +41,5 @@ func _on_body_entered(body: Node2D) -> void:
 			var instance = SHPATA.instantiate()
 			body.add_child.call_deferred(instance)
 		
+		SFX.play(get_tree(), PICKUP_SOUND, -12.0)
 		queue_free()

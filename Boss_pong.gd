@@ -1,4 +1,6 @@
 extends StaticBody2D
+const RUN := preload("res://run_state.gd")
+
 @onready var shoki: CharacterBody2D = $"../Shoki"
 @onready var muri1: CollisionShape2D = $"../Toka/CollisionShape2D3"
 @onready var muri2: CollisionShape2D = $"../Toka/CollisionShape2D4"
@@ -13,13 +15,20 @@ var lock_time: float = 0.3
 var responsiveness: float = 8.0
 var paddle_velocity: float = 0.0
 
-var health = 100
+var sent := false
+var sent_x: float = 0.0
+var sent_speed: float = 0.0
+
+var max_health := 200
+var health := max_health
+var dead := false
 
 signal death
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	if RUN.boss_health > 0:
+		health = RUN.boss_health
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -28,6 +37,33 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if sent:
+		follow_orders(delta)
+	else:
+		chase(delta)
+
+	if health <= 0 and not dead:
+		dead = true
+		death.emit()
+
+
+func send_to(x: float, at_speed: float) -> void:
+	sent = true
+	sent_x = x
+	sent_speed = at_speed
+
+
+func release() -> void:
+	sent = false
+
+
+func follow_orders(delta: float) -> void:
+	var next_x := move_toward(global_position.x, sent_x, sent_speed * delta)
+	paddle_velocity = (next_x - global_position.x) / delta
+	global_position.x = next_x
+
+
+func chase(delta: float) -> void:
 	var target_velocity: float = chase_velocity()
 	paddle_velocity = lerpf(paddle_velocity, target_velocity, 1.0 - exp(-responsiveness * delta))
 	var next_x: float = global_position.x + paddle_velocity * delta
@@ -41,9 +77,6 @@ func _physics_process(delta: float) -> void:
 		muri1.global_position.x + half_height,
 		muri2.global_position.x - half_height
 	)
-	
-	if health <= 0:
-		death.emit()
 
 func arrival_time() -> float:
 	return absf(shoki.global_position.x - global_position.x) / absf(shoki.velocity.x)

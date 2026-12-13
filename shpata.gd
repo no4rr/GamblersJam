@@ -7,6 +7,9 @@ var paddle
 var powers
 signal dealing_dmg
 
+const SFX := preload("res://sfx.gd")
+const HIT_SOUND := preload("res://Souns/sword_hit.wav")
+
 const SWEEP_ANGLE := deg_to_rad(6)
 const SWEEP_DISTANCE := 4.0
 
@@ -72,9 +75,10 @@ func check_hit(pose: Transform2D) -> void:
 
 func hit(target: Node2D) -> void:
 	has_hit = true
+	SFX.play(get_tree(), HIT_SOUND, -10.0, true)
 	if target is Area2D:
 		start_boss.emit(target)
 	else:
 		paddle.health = paddle.health - 10
-		shoki.velocity.y = shoki.velocity.y + 750
+		shoki.velocity.y = 350
 		dealing_dmg.emit()

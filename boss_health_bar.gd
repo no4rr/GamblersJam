@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 @onready var boss: Node = $"../PONG1"
-@onready var max_health: float = boss.health
+@onready var max_health: float = boss.max_health
 @onready var trail: ProgressBar = $Bar/Trail 
 @onready var health_bar: ProgressBar = $Bar/Health
 
@@ -10,6 +10,8 @@ var wait := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	health_bar.value = boss.health / max_health
+	trail.value = health_bar.value
 
 
 func _process(delta: float) -> void:

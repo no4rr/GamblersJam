@@ -1,0 +1,76 @@
+[gd_resource type="Theme" format=3 uid="uid://btwo41bqk1trn"]
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.333, 0.333, 0.408, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.627, 0.627, 0.545, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Gradient" id="knob_color"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.914, 0.937, 0.925, 1)
+
+[sub_resource type="GradientTexture2D" id="knob"]
+gradient = SubResource("knob_color")
+width = 20
+height = 40
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.627, 0.627, 0.545, 1)
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.333, 0.333, 0.408, 1)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.129, 0.118, 0.125, 0.97)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.627, 0.627, 0.545, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[resource]
+default_font_size = 28
+Button/styles/focus = SubResource("hover")
+Button/styles/hover = SubResource("hover")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+HSlider/icons/grabber = SubResource("knob")
+HSlider/icons/grabber_highlight = SubResource("knob")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/styles/slider = SubResource("track")
+OptionButton/styles/focus = SubResource("hover")
+OptionButton/styles/hover = SubResource("hover")
+OptionButton/styles/normal = SubResource("normal")
+OptionButton/styles/pressed = SubResource("pressed")
+Panel/styles/panel = SubResource("panel")
