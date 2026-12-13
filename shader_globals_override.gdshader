@@ -8,23 +8,26 @@ uniform float flicker_speed = 30.0;
 uniform float flicker_intensity : hint_range(0.0, 1.0, 0.001) = 0.025;
 uniform float color_offset = 1.5;
 uniform float blur = 0.15;
+// 0 = off, 1 = full, set from the options menu
+global uniform float vhs_intensity;
 
 void fragment() {
 	vec2 pixel_size = 1.0 / vec2(textureSize(ST, 0));
-	float offset = color_offset * pixel_size.x;
+	float offset = color_offset * pixel_size.x * vhs_intensity;
+	float lod = blur * vhs_intensity;
 	
 	// chromatic aberration
-	float channel_r = textureLod(ST, SCREEN_UV + vec2(offset, 0.0), blur).r;
-	float channel_g = textureLod(ST, SCREEN_UV, blur).g;
-	float channel_b = textureLod(ST, SCREEN_UV + vec2(-offset, 0.0), blur).b;
+	float channel_r = textureLod(ST, SCREEN_UV + vec2(offset, 0.0), lod).r;
+	float channel_g = textureLod(ST, SCREEN_UV, lod).g;
+	float channel_b = textureLod(ST, SCREEN_UV + vec2(-offset, 0.0), lod).b;
 	vec4 aberrate = vec4(channel_r, channel_g, channel_b, 1.0);
 	
 	// scanline flicker
-	float mix_value = sin((UV.y - (TIME * flicker_speed)) * 10.0) * flicker_intensity;
+	float mix_value = sin((UV.y - (TIME * flicker_speed)) * 10.0) * flicker_intensity * vhs_intensity;
 	vec4 flicker = mix(aberrate, flicker_color, mix_value);
 
 	// scanlines
-	float scanlines = sin(FRAGCOORD.y * scanlines_count) * scanlines_intensity;
+	float scanlines = sin(FRAGCOORD.y * scanlines_count) * scanlines_intensity * vhs_intensity;
 	vec4 final = mix(flicker, scanline_color, scanlines);
 	
 	COLOR = final;

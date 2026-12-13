@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cfag4hop8bjy" path="res://background/bg.png" id="5_qe12f"]
 [ext_resource type="Texture2D" uid="uid://coqt0w55xmvud" path="res://background/pongatory.png" id="6_8qtwp"]
 [ext_resource type="Texture2D" uid="uid://dsy1jslemcvy7" path="res://background/girls.png" id="7_dy7ct"]
-[ext_resource type="Theme" path="res://ui_theme.tres" id="ui_theme"]
+[ext_resource type="Texture2D" uid="uid://caip3318vo6cn" path="res://Texturat/controller.png" id="8_pad"]
+[ext_resource type="Theme" uid="uid://btwo41bqk1trn" path="res://ui_theme.tres" id="ui_theme"]
 
 [sub_resource type="Animation" id="Animation_qe12f"]
 length = 0.001
@@ -157,6 +158,28 @@ offset_top = 246.77292
 offset_right = 379.8094
 offset_bottom = 277.77295
 text = "Options"
+
+[node name="ControllerSupport" type="HBoxContainer" parent="." unique_id=1924986493]
+offset_left = 852.0
+offset_top = 14.0
+offset_right = 1136.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Label" type="Label" parent="ControllerSupport" unique_id=859733052]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.914, 0.937, 0.925, 1)
+theme_override_font_sizes/font_size = 20
+text = "Controller support"
+
+[node name="Icon" type="TextureRect" parent="ControllerSupport" unique_id=498894787]
+texture_filter = 1
+custom_minimum_size = Vector2(35.82, 30)
+layout_mode = 2
+texture = ExtResource("8_pad")
+stretch_mode = 5
 
 [connection signal="pressed" from="Panel/VBox/Button" to="." method="_on_normal_pressed"]
 [connection signal="pressed" from="Panel/VBox/Button2" to="." method="_on_hard_pressed"]

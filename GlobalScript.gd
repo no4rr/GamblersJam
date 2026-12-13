@@ -5,6 +5,11 @@ var playerCanMove = true
 var dead = false
 var max_hp := 3
 
+var vhs_intensity := 1.0:
+	set(value):
+		vhs_intensity = value
+		RenderingServer.global_shader_parameter_set("vhs_intensity", value)
+
 signal paddleHit(count)
 
 var using_pad := false

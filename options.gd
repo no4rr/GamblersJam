@@ -3,6 +3,7 @@ extends Control
 
 @onready var mute_button: Button = $VBoxContainer/mute
 @onready var volume_slider: HSlider = $VBoxContainer/volume
+@onready var vhs_slider: HSlider = $VBoxContainer/vhs
 
 var previous_focus: Control
 
@@ -55,6 +56,7 @@ func _sync() -> void:
 	mute_button.set_pressed_no_signal(AudioServer.is_bus_mute(0))
 	mute_button.text = "Unmute" if mute_button.button_pressed else "Mute"
 	volume_slider.set_value_no_signal(db_to_linear(AudioServer.get_bus_volume_db(0)))
+	vhs_slider.set_value_no_signal(GlobalScript.vhs_intensity)
 
 func _on_button_pressed() -> void:
 	visible = true
@@ -83,6 +85,12 @@ func _on_volume_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(value))
 	if button_click:
 		button_click.play()
+
+func _on_vhs_value_changed(value: float) -> void:
+	GlobalScript.vhs_intensity = value
+	if button_click:
+		button_click.play()
+
 func _on_mute_toggled(toggled_on: bool) -> void:
 	AudioServer.set_bus_mute(0, toggled_on)
 	mute_button.text = "Unmute" if toggled_on else "Mute"

@@ -73,6 +73,6 @@ anchor_bottom = 1.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
-text = "KING OF PONG KINGDOM"
+text = "???"
 horizontal_alignment = 1
 vertical_alignment = 1

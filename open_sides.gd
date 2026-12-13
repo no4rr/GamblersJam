@@ -33,5 +33,4 @@ func _physics_process(_delta: float) -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = true
 	var screen := WIN_SCREEN.new()
-	screen.side = side
 	get_parent().add_child(screen)

@@ -90,6 +90,7 @@ func _play_intro() -> void:
 	tween.tween_property(left_girl, "position:x", left_girl.position.x - GIRLS_SLIDE, 0.8)
 	tween.tween_property(right_girl, "position:x", right_girl.position.x + GIRLS_SLIDE, 0.8)
 	tween.tween_property(logo, "self_modulate:a", 0.0, 0.5).set_delay(0.2)
+	tween.tween_property($ControllerSupport, "modulate:a", 0.0, 0.3)
 	tween.tween_property(art, "scale", end_scale, 1.0).set_delay(0.5)
 	tween.tween_property(art, "position", end_position, 1.0).set_delay(0.5)
 	tween.tween_property(music, "base_volume", -40.0, 1.5)
